@@ -88,18 +88,13 @@ These are supporting experiments and applications within the broader AI/data wor
 ## Technical components
 
 - **Languages:** Python, HTML/CSS
-- **Agent orchestration:** OpenClaw
 - **Local model and retrieval tools:** Ollama, LangChain, ChromaDB
 - **Embeddings and NLP:** Sentence Transformers, Hugging Face Transformers
-- **AI services:** Google GenAI
 - **Data and modelling:** NumPy, pandas, scikit-learn, PyTorch, yfinance
-- **Development and deployment:** Docker, Windows/WSL2, GitHub Actions
 
 ## How this repository fits the broader direction
 
-The projects in this repository explore the operating layer of an intelligence system: **how agents are organized, what knowledge they can access, how analytical results are produced and communicated, how their work is evaluated, and where human authority remains**.
-
-The related projects address complementary parts of that direction:
+The operating layer of an intelligence system :**how agents are organized, what knowledge they can access, how analytical results are produced and communicated, how their work is evaluated, and where human authority remains**.
 
 - [Agentic RAG Pipeline](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline): how an agent retrieves and evaluates knowledge.
 - [Reliable Human–AI Operating System](https://xiaoyanpan.com/Reliable_Human_AI_Operating_System_Arch.html): How make agents useful and reliable. 
