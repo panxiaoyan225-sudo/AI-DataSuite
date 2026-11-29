@@ -15,7 +15,7 @@ I wanted to test a different question:
 
 So I built a self-driving workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce decision-ready intelligence.
 
-<img src="Data-to-Intelligence/Data-to-Intelligence.png" alt="Autonomous Data-to-Intelligence Architecture" style="max-width:100%;height:auto;"> 
+<img src="Data-to-Intelligence/Data-to-Intelligence.png" alt="Autonomous Data-to-Intelligence Architecture" style="max-width:100%;height:auto;">
 <p align="center"> Initial Run:&nbsp; Human review and approval → establish the approved baseline <br>2+ Runs:&nbsp;  No material drift  → log "No change" → auto-release |   Drift detects → flag → hold release → human review and approval</p>
 
 
