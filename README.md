@@ -1,13 +1,13 @@
 ## Reliable AI Architecture  
 
-This repository brings together applied work on **Autonomous Data-to-Narrative Engine,autonomous agents, human–AI governance, semantic retrieval, local AI workflows**.
+This repository brings together applied work on **Autonomous Data-to-Intelligence Engine,autonomous agents, human–AI governance, semantic retrieval, local AI workflows**.
 
 The unifying question is not simply how to make an AI model perform a task. It is:
 
 > How should an AI-enabled system be organized so that agents can execute work reliably while authority, oversight, and accountability remain clear?
  
 
-## 1. Autonomous Data-to-Narrative Engine · Agentic • Repeatable • Reusable
+## 1. Autonomous Data-to-Intelligence Engine · Agentic • Repeatable • Reusable
 
 I wanted to test a different question:
 
@@ -15,11 +15,11 @@ I wanted to test a different question:
 
 So I built a self-driving workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce a draft intelligence report.
 
-<img src="Data-to-Narrative-Pipelines/Data-to-Narrative.png" alt="Autonomous Data-to-Narrative Architecture" style="max-width:100%;height:auto;"> 
+<img src="Data-to-Intelligence/Data-to-Intelligence.png" alt="Autonomous Data-to-Intelligence Architecture" style="max-width:100%;height:auto;"> 
 
-[**Output**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Narrative-Pipelines/Data-to-Narrative_walkthrough.html) ·  [**Audit**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Narrative-Pipelines/audit_findings.md) — Agent-generated charts, validation checks, analytical narratives, and audit report.   
-[**Draft Report**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Narrative-Pipelines/Executive_Expense_Report_2026-11-26.html) — Agent-generated first end-to-end report, ready for human review and revise.  
-[**Revised Report**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Narrative-Pipelines/Revised_Report.html) — Agent-generated second iteration, revised through human guidance. Exploratory, not a final financial report.
+[**Output**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Data-to-Intelligence_walkthrough.html) ·  [**Audit**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/audit_findings.md) — Agent-generated charts, validation checks, analytical narratives, and audit report.   
+[**Draft Report**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Executive_Expense_Report_2026-11-26.html) — Agent-generated first end-to-end report, ready for human review and revise.  
+[**Revised Report**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Revised_Report.html) — Agent-generated second iteration, revised through human guidance. Exploratory, not a final financial report.
 
 **Building this changed how I see the future of work.**  
 A report today usually passes through several tools and several people. If a system can carry that whole chain reliably, much of that routine work will change. I'd rather say that plainly than avoid it.    
