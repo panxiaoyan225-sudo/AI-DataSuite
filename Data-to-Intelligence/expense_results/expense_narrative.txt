@@ -1,21 +1,21 @@
 **Executive Summary**
 
-The Autonomous Expense Pipeline analysis reveals a total expense of $12,791,480 as of September 2026, with the majority of spending concentrated in the Technology Services business unit and Salaries expense category. The analysis also highlights a lack of common reporting period across all cost centre and category combinations, resulting in a snapshot validation failure. Furthermore, the Approved Budget reporting basis has not been established, precluding budget variance and utilization calculations.
+The Autonomous Expense Pipeline analysis reveals a mixed picture of spending across various business units, cost centres, and expense categories. The snapshot validation failed due to mixed reporting months, and the common-period cutoff was set to the latest available record per combination. The analysis highlights the highest spending business unit as Technology Services, with a total expense of $4,059,080, and the largest expense category as Salaries, with a total expense of $5,764,200. However, due to the lack of a common reporting period and the absence of YTD Budget and Budget Utilization % calculations, further analysis is required to draw definitive conclusions.
 
 **Key Insights**
 
-* The Technology Services business unit has the highest spending, with $4,059,080 in YTD Actual.
-* The Salaries expense category has the largest spending, with $5,764,200 in YTD Actual.
-* The budget-related analysis is not performed due to the unavailability of YTD Budget.
+* The highest spending Business Unit is Technology Services, with a total expense of $4,059,080.
+* The largest Expense Category is Salaries, with a total expense of $5,764,200.
+* Budget-related analysis is not performed due to the unavailability of YTD Budget and Budget Utilization % calculations.
 * The monthly trend is not available for spike analysis due to the lack of a common reporting period.
 
 **Spending Trends**
 
-The spending trends indicate that the majority of expense is concentrated in the Technology Services business unit, with a significant portion allocated to Salaries. The Corporate Services and Financial Operations business units also exhibit substantial spending. The expense categories with the highest spending are Salaries, Capital, and Consulting.
+The analysis reveals that the total expense for the year is $12,791,480, which is below the approved budget of $26,860,000. The spending trend is mixed, with some cost centres and business units showing significant expenses, while others have relatively low expenses.
 
 **Budget Variance Analysis**
 
-Due to the unavailability of YTD Budget, budget variance and utilization calculations are not performed. The Approved Budget is preserved as source data, but the reporting basis has not been established.
+Due to the lack of YTD Budget and Budget Utilization % calculations, a budget variance analysis is not possible. However, the total expense of $12,791,480 is below the approved budget of $26,860,000, which may indicate underutilization. However, this conclusion is tentative and requires further analysis.
 
 **Cost Centre Observations**
 
@@ -34,22 +34,19 @@ The top 10 cost centres by expense are:
 
 **Recommendations**
 
-Due to the limitations of the analysis, no specific recommendations are made. However, it is essential to establish a common reporting period and a consistent budget reporting basis to enable accurate budget variance and utilization calculations. Additionally, further investigation is required to understand the reasons behind the YTD Actual decreases detected in six CC+Category combinations.
+Based on the analysis, the following recommendations are made:
+
+* Establish a common reporting period to enable a more accurate analysis of spending trends.
+* Calculate YTD Budget and Budget Utilization % to enable a more comprehensive budget variance analysis.
+* Investigate the reasons behind the decreases in YTD Actual in 6 CC+Category combinations.
+* Review the Full-Year Forecast values for 12 Cost Centres with varying values across rows/snapshots.
 
 **Data Quality & Validation Status**
 
 The analysis highlights several data quality and validation issues, including:
 
 * No common reporting period exists across all 54 CC+Category combinations.
-* YTD Actual decreases detected in six CC+Category combinations.
+* YTD Actual decreases detected in 6 CC+Category combinations.
 * 12 Cost Centres have varying Full-Year Forecast values across rows/snapshots.
 
-**Analytical Limitations**
-
-The analysis is subject to several limitations, including:
-
-* Approved Budget reporting basis not established.
-* YTD Actual is cumulative; Monthly Expense derived from month-over-month differences.
-* No common reporting period across all CC+Category combinations.
-* Expense-type columns only cover 3 of 9 categories.
-* Clustering is exploratory and not presented as established financial risk.
+These issues require attention to ensure the accuracy and reliability of the analysis.

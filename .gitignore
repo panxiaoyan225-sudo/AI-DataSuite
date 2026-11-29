@@ -50,6 +50,8 @@ cells_third/
 *.py
 *.ipynb
 
+guide.md
+
 
 Compute-Then-Communicate_env.ipynb
 
@@ -58,3 +60,5 @@ Compute-Then-Communicate_env.ipynb
 expense_reports/
 
 Improve.md
+
+config.yaml

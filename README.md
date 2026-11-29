@@ -13,13 +13,14 @@ I wanted to test a different question:
 
 > Can agents carry an entire workflow without human handoffs between tools?
 
-So I built a self-driving workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce a draft intelligence report.
+So I built a self-driving workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce decision-ready intelligence.
 
 <img src="Data-to-Intelligence/Data-to-Intelligence.png" alt="Autonomous Data-to-Intelligence Architecture" style="max-width:100%;height:auto;"> 
+<p align="center"> Initial Run:&nbsp; Human review and approval → establish the approved baseline <br>2+ Runs:&nbsp;  No material drift  → log "No change" → auto-release |   Drift detects → flag → hold release → human review and approval</p>
 
-[**Output**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Data-to-Intelligence_walkthrough.html) ·  [**Audit**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/audit_findings.md) — Agent-generated charts, validation checks, analytical narratives, and audit report.   
-[**Draft Report**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Executive_Expense_Report_2026-11-26.html) — Agent-generated first end-to-end report, ready for human review and revise.  
-[**Revised Report**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Revised_Report.html) — Agent-generated second iteration, revised through human guidance. Exploratory, not a final financial report.
+
+[**Output**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Data-to-Intelligence_walkthrough.html) ·  [**Audit**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/audit_findings.md) — Agent-generated charts, validation checks, analytical narratives and audit report.  
+[**Revised Report**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Revised_Report.html) — Agent-generated report refined through human guidance. Exploratory, not a final financial report.
 
 **Building this changed how I see the future of work.**  
 A report today usually passes through several tools and several people. If a system can carry that whole chain reliably, much of that routine work will change. I'd rather say that plainly than avoid it.    
