@@ -7,7 +7,7 @@ The unifying question is not simply how to make an AI model perform a task. It i
 > How should an AI-enabled system be organized so that agents can execute work reliably while authority, oversight, and accountability remain clear?
  
 
-## 1. Autonomous Data-to-Intelligence Engine · Agentic • Repeatable • Reusable
+## 1. Autonomous Data-to-Intelligence Engine  
 
 I wanted to test a different question:
 
