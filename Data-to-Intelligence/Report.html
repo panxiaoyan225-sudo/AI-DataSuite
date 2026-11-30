@@ -1,150 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Autonomous Expense Pipeline Report</title>
-    <style type="text/css">
-        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 20px; background: #fafafa; color: #333; }
-        h1, h2, h3 { color: #1a365d; }
-        .container { max-width: 1200px; margin: 0 auto; }
-        .summary-card { 
-            background: white; 
-            border-radius: 8px; 
-            padding: 25px; 
-            margin-bottom: 25px; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            border-top: 5px solid #1a365d;
-        }
-        .card-title { font-size: 1.5em; color: #1a365d; margin-bottom: 15px; }
-        .kpi { display: inline-block; width: 35%; margin-bottom: 22px; vertical-align: top; }
-        .kpi-label { font-size: 0.85em; color: #555; margin-bottom: 2px; display: block; }
-        .kpi-value { font-size: 1.9em; font-weight: bold; }
-        .section { margin-top: 45px; padding-top: 25px; border-top: 1px solid #eee; }
-        .chart-wrapper { text-align: center; margin: 30px 0; }
-        .chart-wrapper img { max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 4px; }
-        table { width: 100%; border-collapse: collapse; margin: 25px 0; background: white; }
-        th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #ddd; }
-        th { background-color: #1a365d; color: white; }
-        tr:nth-child(even) { background-color: #f2f2f2; }
-        .footer { margin-top: 50px; font-size: 0.8em; color: #999; text-align: center; }
-    </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial_Expense_Report_2026-11-30</title>
+<style>
+  body { font-family: 'Inter', Arial, sans-serif; background: #ffffff; color: #1a1a1a; margin: 0; padding: 40px; }
+  h1, h2, h3 { font-family: 'Instrument Serif', Georgia, serif; }
+  .header { background: #ffffff; border-bottom: 1px solid #e8e8e8; padding-bottom: 20px; margin-bottom: 40px; }
+  .header h1 { font-size: 42px; color: #2a4a7f; margin: 0 0 8px; }
+  .header p { color: #6b7280; font-size: 16px; margin: 0; }
+  .section { margin-bottom: 60px; }
+  .section h2 { font-size: 30px; color: #2a4a7f; border-bottom: 1px solid #e8e8e8; padding-bottom: 12px; margin-bottom: 24px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 30px 0; }
+  .stat-card { background: #ffffff; border: 1px solid #e8e8e8; border-radius: 8px; padding: 24px; }
+  .stat-card .label { font-size: 14px; color: #6b7280; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .stat-card .value { font-size: 32px; font-weight: 700; color: #2a4a7f; font-family: 'Instrument Serif', Georgia, serif; }
+  .stat-card .sub { font-size: 14px; color: #6b7280; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  th { background: #2a4a7f; color: #ffffff; padding: 12px 16px; text-align: left; font-weight: 600; }
+  td { padding: 12px 16px; border-bottom: 1px solid #e8e8e8; font-size: 15px; }
+  tr:nth-child(even) { background: #f8f9fa; }
+  .highlight-row { background: #f0f4f8; font-weight: 600; }
+  .text-block { font-size: 16px; line-height: 1.7; color: #333; margin: 16px 0; }
+  .text-block h4 { font-size: 20px; color: #2a4a7f; margin: 20px 0 8px; font-family: 'Instrument Serif', Georgia, serif; }
+  .chart-container { margin: 30px 0; padding: 20px; border: 1px solid #e8e8e8; border-radius: 8px; background: #ffffff; }
+  .chart-container img { max-width: 100%; height: auto; display: block; }
+  .chart-caption { font-size: 14px; color: #6b7280; margin-top: 12px; text-align: center; }
+  .exclusion { background: #f8f9fa; border-left: 4px solid #2a4a7f; padding: 20px; border-radius: 4px; margin: 20px 0; }
+  .exclusion h4 { margin-top: 0; }
+  .footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #e8e8e8; font-size: 14px; color: #9ca3af; }
+</style>
 </head>
 <body>
-<div class="container">
-    <h1>Autonomous Expense Pipeline Report</h1>
-    
-    <div class="summary-card">
-        <div class="card-title">Summary</div>
-        <p>The Autonomous Expense Pipeline analysis reveals a significant budget variance of -$14,068,520 (-52.4%) for the reporting period of Apr-2026 to Sep-2026. The YTD Actual spend of $12,791,480 is below the Full-Year Forecast of $20,905,220. The largest expense category is Salaries, accounting for $5,764,200. The highest spending Business Unit is Technology Services, with a YTD Actual spend of $4,059,080.</p>
-        <div class="kpi"><span class="kpi-label">Approved Budget (FY 2026)</span><span class="kpi-value">$26,860,000</span></div>
-        <div class="kpi"><span class="kpi-label">YTD Actual / Total Expense</span><span class="kpi-value">$12,791,480 (47.6%)</span></div>
-        <div class="kpi"><span class="kpi-label">Full-Year Forecast</span><span class="kpi-value">$20,905,220</span></div>
-        <div class="kpi"><span class="kpi-label">Budget Variance</span><span class="kpi-value">-$14,068,520 (-52.4%)</span></div>
+  <div class="header">
+    <h1>Financial Expense Report</h1>
+    <p>Year-to-Date (YTD) Financial Analysis &mdash; Autonomous Expense Pipeline</p>
+    <p>Source: Data-to-Intelligence\expense_results</p>
+    <p>Generated: 2026-11-30 | Reporting Period: Jan 2026 &ndash; Oct 2026 (YTD)</p>
+  </div>
+
+  <div class="section">
+    <h2>1. Executive Summary</h2>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="label">Total YTD Actual</div>
+        <div class="value">$15,076,280</div>
+        <div class="sub">Across 98 validated project/budget allocations</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Approved Budget</div>
+        <div class="value">$34,423,000</div>
+        <div class="sub">Full-year approved budget</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Full-Year Forecast</div>
+        <div class="value">$27,062,120</div>
+        <div class="sub">Full-year forecast</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">YTD Actual vs Budget</div>
+        <div class="value">$19,346,720</div>
+        <div class="sub">Under budget by $19,346,720 (56.2%)</div>
+      </div>
     </div>
-    
-    <div class="section">
-        <h2>Key Insights</h2>
-        <ul>
-            <li>The largest expense category is Salaries, accounting for $5,764,200.</li>
-            <li>The highest spending Business Unit is Technology Services, with a YTD Actual spend of $4,059,080.</li>
-            <li>No cost centres are significantly over budget.</li>
-            <li>The largest MoM increase is Apr-2026, with a growth of 440.7%.</li>
-        </ul>
+    <div class="text-block">
+      <h4>Executive Financial Briefing</h4>
+      The Autonomous Expense Pipeline has reported a total Year-to-Date Actual spend of $15,076,280 across 98 validated project/budget allocations. The Approved Budget stands at $34,423,000, while the Full-Year Forecast is $27,062,120. Notably, the highest-spending Business Unit is Corporate Services, with a YTD Actual spend of $4,506,400.
     </div>
-    
-    <div class="section">
-        <h2>Budget Variance Analysis</h2>
-        <p>The budget variance analysis reveals a significant underutilization of budget across all Business Units and Funding Types. The largest variance is observed in Financial Operations, with a variance of -$4,072,100 (-54.4%). The Temporary Funding Type shows the largest variance, with a variance of -$4,980,200 (-51.1%).</p>
+  </div>
+
+  <div class="section">
+    <h2>2. Spend Distribution by Business Unit &amp; Funding Type</h2>
+    <h3>Business Units</h3>
+    <table>
+      <tr>
+        <th>Business Unit</th>
+        <th>Approved Budget</th>
+        <th>YTD Actual</th>
+        <th>Total Expense</th>
+      </tr>
+      <tr>
+        <td>Corporate Services</td>
+        <td>$10,343,000</td>
+        <td>$4,506,400</td>
+        <td>$4,506,400</td>
+      </tr>
+      <tr>
+        <td>Financial Operations</td>
+        <td>$10,404,000</td>
+        <td>$4,238,300</td>
+        <td>$4,238,300</td>
+      </tr>
+      <tr>
+        <td>Technology Services</td>
+        <td>$8,042,000</td>
+        <td>$4,093,180</td>
+        <td>$4,093,180</td>
+      </tr>
+      <tr>
+        <td>People and Culture</td>
+        <td>$5,634,000</td>
+        <td>$2,238,400</td>
+        <td>$2,238,400</td>
+      </tr>
+    </table>
+
+    <h3>Funding Types</h3>
+    <table>
+      <tr>
+        <th>Funding Type</th>
+        <th>Approved Budget</th>
+        <th>YTD Actual</th>
+        <th>Total Expense</th>
+      </tr>
+      <tr>
+        <td>Temporary</td>
+        <td>$12,905,000</td>
+        <td>$5,523,700</td>
+        <td>$5,523,700</td>
+      </tr>
+      <tr>
+        <td>Core</td>
+        <td>$12,071,000</td>
+        <td>$5,098,080</td>
+        <td>$5,098,080</td>
+      </tr>
+      <tr>
+        <td>Strategic Initiative</td>
+        <td>$9,447,000</td>
+        <td>$4,454,500</td>
+        <td>$4,454,500</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>3. Top Cost Centres by Expense</h2>
+    <table>
+      <tr>
+        <th>Rank</th>
+        <th>Cost Centre</th>
+        <th>Business Unit</th>
+        <th>Total Expense</th>
+      </tr>
+      <tr class="highlight-row">
+        <td>1</td>
+        <td>CS100</td>
+        <td>Corporate Services</td>
+        <td>$2,123,100</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>TS300</td>
+        <td>Technology Services</td>
+        <td>$1,953,080</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>FO100</td>
+        <td>Financial Operations</td>
+        <td>$1,738,800</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>FO200</td>
+        <td>Financial Operations</td>
+        <td>$1,628,500</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>CS300</td>
+        <td>Corporate Services</td>
+        <td>$1,557,400</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>TS200</td>
+        <td>Technology Services</td>
+        <td>$1,458,600</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>FO300</td>
+        <td>Financial Operations</td>
+        <td>$871,000</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>PC300</td>
+        <td>People and Culture</td>
+        <td>$865,000</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td>CS200</td>
+        <td>Corporate Services</td>
+        <td>$825,900</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>PC200</td>
+        <td>People and Culture</td>
+        <td>$760,800</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>4. Cost Centre Concentration &amp; Exploratory Clusters</h2>
+    <div class="text-block">
+      <h4>Top-Spending Cost Centres</h4>
+      <ul>
+        <li>CS100 (Corporate Services): Total Expense $2,123,100</li>
+        <li>TS300 (Technology Services): Total Expense $1,953,080</li>
+        <li>FO100 (Financial Operations): Total Expense $1,738,800</li>
+      </ul>
+      <h4>Exploratory Spend Clusters</h4>
+      <ul>
+        <li>Cluster 0: 6 cost centres, avg expense $1,743,247</li>
+        <li>Cluster 1: 6 cost centres, avg expense $769,467</li>
+      </ul>
     </div>
-    
-    <div class="section">
-        <h2>Top 10 Cost Centres by Expense</h2>
-        <table>
-            <tr><th>Cost Centre</th><th>Business Unit</th><th>YTD Actual</th><th>Rank</th></tr>
-            <tr><td>CS100</td><td>Corporate Services</td><td>$2,123,100</td><td>1</td></tr>
-            <tr><td>TS300</td><td>Technology Services</td><td>$1,918,980</td><td>2</td></tr>
-            <tr><td>FO100</td><td>Financial Operations</td><td>$1,591,200</td><td>3</td></tr>
-            <tr><td>TS200</td><td>Technology Services</td><td>$1,458,600</td><td>4</td></tr>
-            <tr><td>FO200</td><td>Financial Operations</td><td>$1,174,300</td><td>5</td></tr>
-            <tr><td>CS300</td><td>Corporate Services</td><td>$1,089,000</td><td>6</td></tr>
-            <tr><td>TS100</td><td>Technology Services</td><td>$681,500</td><td>7</td></tr>
-            <tr><td>FO300</td><td>Financial Operations</td><td>$645,400</td><td>8</td></tr>
-            <tr><td>PC100</td><td>People and Culture</td><td>$571,700</td><td>9</td></tr>
-            <tr><td>CS200</td><td>Corporate Services</td><td>$568,800</td><td>10</td></tr>
-        </table>
+    <div class="chart-container">
+      <img src="https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/expense_results/chart_expense_clusters.png" alt="Expense Clusters Chart"/>
+      <div class="chart-caption">Chart: chart_expense_clusters.png</div>
     </div>
-    
-    <div class="section">
-        <h2>Expense by Category</h2>
-        <table>
-            <tr><th>Expense Category</th><th>YTD Actual</th><th>Approved Budget</th><th>Variance</th></tr>
-            <tr><td>Salaries</td><td>$5,764,200</td><td>$13,041,000</td><td>-$7,276,800</td></tr>
-            <tr><td>Capital</td><td>$2,771,700</td><td>$5,604,000</td><td>-$2,832,300</td></tr>
-            <tr><td>Consulting</td><td>$1,936,800</td><td>$3,940,000</td><td>-$2,003,200</td></tr>
-            <tr><td>Technology</td><td>$1,252,780</td><td>$2,310,000</td><td>-$1,057,220</td></tr>
-            <tr><td>Operations</td><td>$413,300</td><td>$680,000</td><td>-$266,700</td></tr>
-            <tr><td>Training</td><td>$299,200</td><td>$592,000</td><td>-$292,800</td></tr>
-            <tr><td>Travel</td><td>$281,400</td><td>$517,000</td><td>-$235,600</td></tr>
-            <tr><td>Professional services</td><td>$53,400</td><td>$88,000</td><td>-$34,600</td></tr>
-            <tr><td>Consultants</td><td>$18,700</td><td>$88,000</td><td>-$69,300</td></tr>
-        </table>
+  </div>
+
+  <div class="section">
+    <h2>5. Charts</h2>
+    <div class="chart-container">
+      <img src="https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/expense_results/chart_monthly_trend.png" alt="Monthly Trend Chart"/>
+      <div class="chart-caption">Chart: chart_monthly_trend.png</div>
     </div>
-    
-    <div class="section">
-        <h2>Spending by Funding Type</h2>
-        <table>
-            <tr><th>Funding Type</th><th>YTD Actual</th><th>Approved Budget</th><th>Variance</th></tr>
-            <tr><td>Temporary</td><td>$4,763,800</td><td>$9,744,000</td><td>-$4,980,200</td></tr>
-            <tr><td>Core</td><td>$4,086,880</td><td>$8,943,000</td><td>-$4,856,120</td></tr>
-            <tr><td>Strategic Initiative</td><td>$3,940,800</td><td>$8,173,000</td><td>-$4,232,200</td></tr>
-        </table>
+  </div>
+
+  <div class="section">
+    <h2>6. Data Governance &amp; Analytical Scope Notes</h2>
+    <div class="exclusion">
+      <h4>Exclusions Applied</h4>
+      <ul>
+        <li>Budget Variance/Utilization % and Monthly Trends are excluded due to lack of established YTD Budget reporting basis.</li>
+        <li>Expense Category breakdown is excluded due to unstandardized source labels.</li>
+        <li>Full-Year Forecast variance across rows is not calculated.</li>
+      </ul>
     </div>
-    
-    <div class="section">
-        <h2>Business Unit Summary</h2>
-        <table>
-            <tr><th>Business Unit</th><th>YTD Actual</th><th>Approved Budget</th><th>Variance</th></tr>
-            <tr><td>Technology Services</td><td>$4,059,080</td><td>$7,680,000</td><td>-$3,620,920</td></tr>
-            <tr><td>Corporate Services</td><td>$3,780,900</td><td>$7,848,000</td><td>-$4,067,100</td></tr>
-            <tr><td>Financial Operations</td><td>$3,410,900</td><td>$7,483,000</td><td>-$4,072,100</td></tr>
-            <tr><td>People and Culture</td><td>$1,540,600</td><td>$3,849,000</td><td>-$2,308,400</td></tr>
-        </table>
+    <div class="text-block">
+      <h4>Recommended Next Steps</h4>
+      <ol>
+        <li>Establish a standardized reporting basis for YTD Budget to enable budget variance and utilization analysis.</li>
+        <li>Standardize Expense Category labels to enable meaningful breakdowns and analysis.</li>
+        <li>Develop a plan to establish a consistent Full-Year Forecast reporting basis to ensure accurate variance calculations.</li>
+      </ol>
     </div>
-    
-    <div class="section">
-        <h2>Visualizations</h2>
-        <div class="chart-wrapper"><h3>Expense by Category</h3><img src="https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/expense_results/chart_expense_by_category.png" alt="Expense by Category"/></div>
-        <div class="chart-wrapper"><h3>Expense Clusters</h3><img src="https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/expense_results/chart_expense_clusters.png" alt="Expense Clusters"/></div>
-    </div>
-    
-    <div class="section">
-        <h2>Data Quality & Validation</h2>
-        <table>
-            <tr><th>Metric</th><th>Value</th></tr>
-            <tr><td>Total Records</td><td>98 expense records</td></tr>
-            <tr><td>Data Grain</td><td>Cost Centre + Reporting Month + Expense Category</td></tr>
-            <tr><td>Reporting Period</td><td>Apr-2026 to Sep-2026 (10 months)</td></tr>
-            <tr><td>Cost Centres</td><td>12</td></tr>
-            <tr><td>Expense Categories</td><td>9</td></tr>
-            <tr><td>Business Units</td><td>4</td></tr>
-            <tr><td>Funding Types</td><td>3</td></tr>
-            <tr><td>Validation Status</td><td>PASSED</td></tr>
-            <tr><td>Data Quality Notes</td><td>YTD Actual is cumulative; Approved Budget basis not established; Reporting dates mixed; Clustering exploratory</td></tr>
-        </table>
-    </div>
-    
-    <div class="section">
-        <h2>Recommendations</h2>
-        <ul>
-            <li>Review budget allocation to ensure alignment with actual spending patterns.</li>
-            <li>Investigate reasons behind significant monthly trend variation and take corrective actions.</li>
-            <li>Confirm Full-Year Forecast values and ensure clustering results are not presented as established financial risks.</li>
-        </ul>
-    </div>
-    
-    <div class="footer">
-        Generated on Sunday, November 28th, 2026 • Autonomous Expense Pipeline •  Data source: C:/Python/AI-DataSuite/Data-to-Intelligence/expense_results/
-    </div>
+  </div>
+
+  <div class="footer">
+    <p>Source Data: MySQL <code>pipeline.Expense</code> table | Rows: 98 | Audit Status: PASS</p>
+    <p>Financial_Expense_Report_2026-11-30 &mdash; Generated exclusively from Data-to-Intelligence\expense_results</p>
+  </div>
 </body>
 </html>
