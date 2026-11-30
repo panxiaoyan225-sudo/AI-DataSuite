@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Compute-Then-Communicate_Expense_ThirdVersion</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Cue</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7801,9 +7801,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Autonomous-Expense-Workflow(Third-Version)">Autonomous-Expense-Workflow(Third Version)<a class="anchor-link" href="#Autonomous-Expense-Worflow(Third-Version)">¶</a></h1>
-
-<h2 id="Third-Stage-Refinements">Third-Stage Refinements<a class="anchor-link" href="#Third-Stage-Refinements">¶</a></h2><ul>
+<h1 id="Autonomous-Expense-Pipeline-(Third-Version)">Autonomous Expense Pipeline (Third Version)<a class="anchor-link" href="#Autonomous-Expense-Pipeline-(Third-Version)">¶</a></h1><h2 id="Third-Stage-Refinements">Third-Stage Refinements<a class="anchor-link" href="#Third-Stage-Refinements">¶</a></h2><ul>
 <li>Authoritative YTD Budget calculation (cumulative sum of monthly Approved Budget)</li>
 <li>Snapshot completeness audit before monthly trend calculations</li>
 <li>Common-period snapshot verification (no mixed-date totals)</li>
@@ -7821,11 +7819,158 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Snapshot-Completeness-Audit">Snapshot Completeness Audit<a class="anchor-link" href="#Snapshot-Completeness-Audit">¶</a></h2><p>Audits every CC+Category combination for reporting month coverage. Determines whether common-period snapshot is possible.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=b44618c2a375">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
+Reporting months (10): ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+Distinct CC+Category combinations: 54
+Combinations with records in ALL 10 months: 0
+Combinations with MISSING months: 54
+
+=== COMBINATIONS WITH MISSING MONTHS (first 20) ===
+  CS100 / Capital: 2/10 months, missing: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Sep-2026']
+  CS100 / Consulting: 2/10 months, missing: ['Apr-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+  CS100 / Operations: 1/10 months, missing: ['Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+  CS100 / Salaries: 3/10 months, missing: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jul-2026', 'Mar-2026', 'May-2026', 'Oct-2026']
+  CS100 / Technology: 1/10 months, missing: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'Oct-2026', 'Sep-2026']
+  CS200 / Capital: 2/10 months, missing: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+  CS200 / Consulting: 3/10 months, missing: ['Apr-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'Oct-2026', 'Sep-2026']
+  CS200 / Technology: 1/10 months, missing: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+  CS200 / Training: 1/10 months, missing: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Sep-2026']
+  CS200 / Travel: 2/10 months, missing: ['Aug-2026', 'Feb-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+  CS300 / Capital: 3/10 months, missing: ['Apr-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'Oct-2026', 'Sep-2026']
+  CS300 / Operations: 1/10 months, missing: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Sep-2026']
+  CS300 / Salaries: 3/10 months, missing: ['Aug-2026', 'Feb-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+  CS300 / Training: 1/10 months, missing: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+  CS300 / Travel: 2/10 months, missing: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Mar-2026', 'May-2026', 'Oct-2026']
+  FO100 / Capital: 2/10 months, missing: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+  FO100 / Consulting: 2/10 months, missing: ['Aug-2026', 'Feb-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+  FO100 / Operations: 1/10 months, missing: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'Oct-2026', 'Sep-2026']
+  FO100 / Professional services: 1/10 months, missing: ['Apr-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+  FO100 / Salaries: 3/10 months, missing: ['Apr-2026', 'Aug-2026', 'Jan-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Sep-2026']
+
+=== LATEST MONTH PER COMBINATION ===
+  Jan-2026: 2 combinations
+  Feb-2026: 1 combinations
+  Mar-2026: 4 combinations
+  Apr-2026: 3 combinations
+  May-2026: 6 combinations
+  Jun-2026: 4 combinations
+  Jul-2026: 5 combinations
+  Aug-2026: 10 combinations
+  Sep-2026: 9 combinations
+  Oct-2026: 10 combinations
+
+All combinations share the same latest month: False
+Most common latest month: Aug-2026 (10/54 combinations)
+
+Snapshot audit complete. Common-period possible: False
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Data-Quality-&amp;-Validation">Data Quality &amp; Validation<a class="anchor-link" href="#Data-Quality-&amp;-Validation">¶</a></h2><p>Strengthened validation with blocking checks for incomplete snapshots, unsupported YTD calculations, reconciliation failures, and inconsistent budget definitions.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=b781b5d88318">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Data grain confirmed: Cost Centre + Reporting Month + Expense Category
+
+Using common-period cutoff: Aug-2026
+  Combinations covered: 10/54
+
+Expected categories (9): ['Capital', 'Consultants', 'Consulting', 'Operations', 'Professional services', 'Salaries', 'Technology', 'Training', 'Travel']
+Actual categories (9): ['Capital', 'Consultants', 'Consulting', 'Operations', 'Professional services', 'Salaries', 'Technology', 'Training', 'Travel']
+Missing: []
+
+Category YTD Actual spending:
+Expense Category
+Salaries                 6612900.0
+Capital                  3602900.0
+Consulting               2404100.0
+Technology               1290880.0
+Operations                413300.0
+Travel                    380900.0
+Training                  299200.0
+Professional services      53400.0
+Consultants                18700.0
+
+Latest available snapshot per combination:
+  Records: 54
+  Date range (mixed): Apr-2026 to Sep-2026
+  NOTE: Dates are MIXED across combinations â€” clearly labeled in summary.
+
+Total Expense reconciliation (latest available snapshot, mixed dates):
+  By Cost Centre: $8,778,900.00
+  By Business Unit: $8,778,900.00
+  By Category: $8,778,900.00
+  By Funding Type: $8,778,900.00
+  All dimensions reconcile: True
+
+Zero-budget rows: 0
+
+WARNING: YTD Actual decreases detected in 6 combinations
+  These may represent legitimate adjustments, reversals, or restatements.
+  CS300 / Travel: decreases in ['Sep-2026']
+  FO100 / Salaries: decreases in ['Oct-2026']
+  PC200 / Capital: decreases in ['Oct-2026']
+  PC300 / Consulting: decreases in ['Aug-2026']
+  TS200 / Capital: decreases in ['Sep-2026']
+
+Negative financial values: {'Approved Budget': 0, 'Year-to-Date Actual': 0, 'Full-Year Forecast': 0, 'Salary Expense': 0, 'Consulting Expense': 0, 'Capital Expense': 0}
+
+Zero-budget rows: 0
+
+Cost Centres with varying Full-Year Forecast: 12 / 12
+
+============================================================
+VALIDATION SUMMARY
+============================================================
+Errors: 0
+Warnings: 3
+  WARNING: No common reporting period exists across all 54 CC+Category combinations. Using most common latest month (Aug-2026) as common-period cutoff (10/54 combinations covered).
+  WARNING: YTD Actual decreases detected in 6 CC+Category combinations (may represent adjustments, reversals, or restatements). Decreasing combinations: [('CS300', 'Travel', ['Sep-2026']), ('FO100', 'Salaries', ['Oct-2026']), ('PC200', 'Capital', ['Oct-2026']), ('PC300', 'Consulting', ['Aug-2026']), ('TS200', 'Capital', ['Sep-2026'])]
+  WARNING: 12 Cost Centres have varying Full-Year Forecast values across rows/snapshots
+Validation PASSED: True
+============================================================
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Structured-Text-Summary">Structured Text Summary<a class="anchor-link" href="#Structured-Text-Summary">¶</a></h2><p>Builds a validated structured narrative summary with consistent financial measures.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=8a6529fa82d5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=63d2517573e1">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -7948,51 +8093,58 @@ DEFINITIONS
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Ollama-LLM">Ollama LLM<a class="anchor-link" href="#Ollama-LLM">¶</a></h2><p>Blocked if validation errors exist. LLM receives only validated structured summary.</p>
+<h2 id="COMMUNICATE---Send-Summary-to-Ollama-LLM">COMMUNICATE - Send Summary to Ollama LLM<a class="anchor-link" href="#COMMUNICATE---Send-Summary-to-Ollama-LLM">¶</a></h2><p>Blocked if validation errors exist. LLM receives only validated structured summary.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=4537eb5c1588">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=a3685f1e4490">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Ollama is reachable.
-Calling Ollama (attempt 1/3, timeout=300s)...
-Ollama attempt 1 failed: timed out
-Retrying in 5 seconds...
-Calling Ollama (attempt 2/3, timeout=300s)...
-Narrative received from Ollama (llama3.1:latest).
+<pre>Ollama server not reachable: Expecting value: line 1 column 1 (char 0)
+Skipping Ollama LLM call: Ollama server is not running. Start it with: ollama serve. Using local fallback narrative.
 
 === NARRATIVE STATUS: COMPLETE ===
-**Executive Summary**
+[LOCAL FALLBACK - Ollama llama3.1:latest was not available]
 
-The Autonomous Expense Pipeline analysis reveals a mixed picture of spending across various business units, cost centres, and expense categories. Despite some fluctuations, the total YTD Actual spending of $12,791,480 is below the approved budget of $26,860,000. The largest expense category is Salaries, accounting for $5,764,200 of the total spending. Technology Services is the highest-spending business unit, with $4,059,080 in YTD Actual spending.
+      The Autonomous Expense Pipeline compute stage completed successfully.
+      The LLM narrative could not be generated because Ollama was unreachable
+      or the required model was not loaded.
 
-**Key Insights**
+      To get the full LLM-generated narrative:
+        1. Start Ollama:       ollama serve
+        2. Pull the model:     ollama pull llama3.1:latest
+        3. Re-run this pipeline cell.
 
-* The highest spending Business Unit is Technology Services, with $4,059,080 in YTD Actual spending.
-* The largest Expense Category is Salaries, with $5,764,200 in YTD Actual spending.
-* Budget-related analysis is not performed due to the lack of a reporting basis for YTD Budget.
-* The monthly trend is not available for spike analysis due to the absence of a common reporting period across all combinations.
+      ---- COMPUTE STAGE SUMMARY (from Python, not LLM) ----
 
-**Spending Trends**
+      Data source: MySQL pipeline.Expense (98 expense records)
+      Reporting period: Mixed dates (latest available record per Cost Centre + Expense Category combination)
+      Data grain: Cost Centre + Reporting Month + Expense Category
+      Fiscal Year: 2026
+      Business Units: 4 | Cost Centres: 12
+      Expense Categories: 9 | Funding Types: 3
 
-The spending trends indicate that Technology Services and Financial Operations are the top two spenders, with $4,059,080 and $3,410,900 in YTD Actual spending, respectively. The largest expense category is Salaries, accounting for $5,764,200 of the total spending.
+      OVERALL SPEND:
+      - Total YTD Actual: $12,791,480
+      - Approved Budget (distinct per combination): $26,860,000
+      - Full-Year Forecast: $20,905,220
 
-**Budget Variance Analysis**
+      SPEND BY BUSINESS UNIT:
+        - Technology Services: $4,059,080 ($7,680,000 budget)
+- Corporate Services: $3,780,900 ($7,848,000 budget)
+- Financial Operations: $3,410,900 ($7,483,000 budget)
+- People and Culture: $1,540,600 ($3,849,000 budget)
 
-Due to the lack of a reporting basis for YTD Budget, budget variance and utilization analysis are not performed.
 
-**Cost Centre Observations**
-
-The top 10 cost centres by expense are:
-
-1. CS100 (Corporate Services): $2,123,100
-2. TS300 (Technology Services): $1,918,980
-3. FO10
+      SPEND BY EXPENSE CATEGORY:
+        - Salaries: $5,764,200 ($13,041,000 budget)
+- Capital: $2,771,700 ($5,604,000 budget)
+- Consulting: $1,936,800 ($3,940,000 budget)
+- Technology: $1,252,780 ($2,310,000 budget)
 
 Full narrative saved to: C:/Python/AI-DataSuite/Data-to-Intelligence/expense_results\expense_narrative.txt
 </pre>
@@ -8010,7 +8162,7 @@ Full narrative saved to: C:/Python/AI-DataSuite/Data-to-Intelligence/expense_res
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=c841e2fa82b4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=a3d99a85bf98">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8038,7 +8190,7 @@ Sheets: Clean Data, Dim Month, Dim Business Unit, Dim Category,
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=f1451ac5ca11">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=c9809b75a520">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>

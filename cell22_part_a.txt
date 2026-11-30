@@ -1,0 +1,61 @@
+# ============================================================================
+# COMMUNICATE - Send Summary to Ollama LLM (Third-Stage Requirement #5 & #6)
+# ============================================================================
+# VALIDATION GATE: LLM only called if validation passed.
+# LLM receives only validated structured summary - no independent calculations.
+# Define validation status locally (validation_errors defined in Cell 8)
+validation_passed_third = len(validation_errors) == 0
+narrative = None
+ollama_used = False
+if not validation_passed_third:
+    print("BLOCKED: Validation errors detected. Skipping LLM narrative stage.")
+    print("Validation errors:")
+    for e in validation_errors:
+        print(f"  - {e}")
+    err_lines = chr(10).join(f"  - {e}" for e in validation_errors)
+    blocked_template = textwrap.dedent("""[PIPELINE BLOCKED - VALIDATION ERRORS]
+
+The Autonomous Expense Pipeline could not proceed to narrative generation
+because validation errors were detected in the compute stage. No financial
+conclusions should be drawn from unverified results.
+
+Validation errors:
+{err_lines}
+
+Please resolve the data quality issues and re-run the pipeline.
+""")
+    narrative = blocked_template.format(err_lines=err_lines).strip()
+else:
+    def build_prompt(summary_text: str) -> str:
+        return f"""
+You are an expert financial analyst writing an expense analysis narrative.
+Use ONLY the structured summary below. Do not ask for raw data, and do not
+invent institutions, cost centres, or figures.
+
+IMPORTANT RULES:
+1. Do NOT independently calculate or modify financial figures.
+2. Do NOT confuse YTD Actual with Annual Budget.
+3. Do NOT confuse YTD Budget with Annual Budget.
+4. Do NOT invent causes for spending changes.
+5. Distinguish observed findings from possible explanations.
+6. Do NOT make recommendations unsupported by the available evidence.
+7. Explicitly acknowledge missing data and unresolved validation warnings.
+8. Do NOT claim a budget is underutilized solely because YTD spending is below
+   the annual approved budget — compare YTD Actual vs YTD Budget instead.
+9. Do NOT present exploratory clustering results as financial risks.
+10. Do not draw conclusions about measures marked as unavailable or invalid.
+
+Write a professional expense analysis report with these sections:
+1. Executive Summary
+2. Key Insights
+3. Spending Trends
+4. Budget Variance Analysis
+5. Cost Centre Observations
+6. Recommendations
+
+Based on this summary:
+
+{summary_text}
+        """.strip()
+
+    prompt = build_prompt(summary_text)

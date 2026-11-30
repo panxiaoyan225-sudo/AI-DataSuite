@@ -58,7 +58,7 @@ Compute-Then-Communicate_env.ipynb
 # Exclude expense result/report folders everywhere in the repo
 
 expense_reports/
-expense_results/
+#expense_results/
 audit_findings.md
 
 Improve.md
@@ -66,3 +66,4 @@ Improve.md
 config.yaml
 Data-to-Intelligence_walkthrough.html
 Executive_Expense_Report_2026-11-26.html
+#Report.html

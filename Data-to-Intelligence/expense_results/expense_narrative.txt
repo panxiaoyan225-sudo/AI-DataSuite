@@ -1,52 +1,75 @@
-**Executive Summary**
+[LOCAL FALLBACK - Ollama llama3.1:latest was not available]
 
-The Autonomous Expense Pipeline analysis reveals a mixed picture of spending across various business units, cost centres, and expense categories. The snapshot validation failed due to mixed reporting months, and the common-period cutoff was set to the latest available record per combination. The analysis highlights the highest spending business unit as Technology Services, with a total expense of $4,059,080, and the largest expense category as Salaries, with a total expense of $5,764,200. However, due to the lack of a common reporting period and the absence of YTD Budget and Budget Utilization % calculations, further analysis is required to draw definitive conclusions.
+      The Autonomous Expense Pipeline compute stage completed successfully.
+      The LLM narrative could not be generated because Ollama was unreachable
+      or the required model was not loaded.
 
-**Key Insights**
+      To get the full LLM-generated narrative:
+        1. Start Ollama:       ollama serve
+        2. Pull the model:     ollama pull llama3.1:latest
+        3. Re-run this pipeline cell.
 
-* The highest spending Business Unit is Technology Services, with a total expense of $4,059,080.
-* The largest Expense Category is Salaries, with a total expense of $5,764,200.
-* Budget-related analysis is not performed due to the unavailability of YTD Budget and Budget Utilization % calculations.
-* The monthly trend is not available for spike analysis due to the lack of a common reporting period.
+      ---- COMPUTE STAGE SUMMARY (from Python, not LLM) ----
 
-**Spending Trends**
+      Data source: MySQL pipeline.Expense (98 expense records)
+      Reporting period: Mixed dates (latest available record per Cost Centre + Expense Category combination)
+      Data grain: Cost Centre + Reporting Month + Expense Category
+      Fiscal Year: 2026
+      Business Units: 4 | Cost Centres: 12
+      Expense Categories: 9 | Funding Types: 3
 
-The analysis reveals that the total expense for the year is $12,791,480, which is below the approved budget of $26,860,000. The spending trend is mixed, with some cost centres and business units showing significant expenses, while others have relatively low expenses.
+      OVERALL SPEND:
+      - Total YTD Actual: $12,791,480
+      - Approved Budget (distinct per combination): $26,860,000
+      - Full-Year Forecast: $20,905,220
 
-**Budget Variance Analysis**
+      SPEND BY BUSINESS UNIT:
+        - Technology Services: $4,059,080 ($7,680,000 budget)
+- Corporate Services: $3,780,900 ($7,848,000 budget)
+- Financial Operations: $3,410,900 ($7,483,000 budget)
+- People and Culture: $1,540,600 ($3,849,000 budget)
 
-Due to the lack of YTD Budget and Budget Utilization % calculations, a budget variance analysis is not possible. However, the total expense of $12,791,480 is below the approved budget of $26,860,000, which may indicate underutilization. However, this conclusion is tentative and requires further analysis.
 
-**Cost Centre Observations**
+      SPEND BY EXPENSE CATEGORY:
+        - Salaries: $5,764,200 ($13,041,000 budget)
+- Capital: $2,771,700 ($5,604,000 budget)
+- Consulting: $1,936,800 ($3,940,000 budget)
+- Technology: $1,252,780 ($2,310,000 budget)
+- Operations: $413,300 ($680,000 budget)
+- Training: $299,200 ($592,000 budget)
+- Travel: $281,400 ($517,000 budget)
+- Professional services: $53,400 ($88,000 budget)
+- Consultants: $18,700 ($88,000 budget)
 
-The top 10 cost centres by expense are:
 
-1. CS100 (Corporate Services): Total Expense $2,123,100
-2. TS300 (Technology Services): Total Expense $1,918,980
-3. FO100 (Financial Operations): Total Expense $1,591,200
-4. TS200 (Technology Services): Total Expense $1,458,600
-5. FO200 (Financial Operations): Total Expense $1,174,300
-6. CS300 (Corporate Services): Total Expense $1,089,000
-7. TS100 (Technology Services): Total Expense $681,500
-8. FO300 (Financial Operations): Total Expense $645,400
-9. PC100 (People and Culture): Total Expense $571,700
-10. CS200 (Corporate Services): Total Expense $568,800
+      SPEND BY FUNDING TYPE:
+        - Temporary: $4,763,800 ($9,744,000 budget)
+- Core: $4,086,880 ($8,943,000 budget)
+- Strategic Initiative: $3,940,800 ($8,173,000 budget)
 
-**Recommendations**
 
-Based on the analysis, the following recommendations are made:
+      TOP 10 COST CENTRES:
+        - CS100 (Corporate Services): $2,123,100
+- TS300 (Technology Services): $1,918,980
+- FO100 (Financial Operations): $1,591,200
+- TS200 (Technology Services): $1,458,600
+- FO200 (Financial Operations): $1,174,300
+- CS300 (Corporate Services): $1,089,000
+- TS100 (Technology Services): $681,500
+- FO300 (Financial Operations): $645,400
+- PC100 (People and Culture): $571,700
+- CS200 (Corporate Services): $568,800
 
-* Establish a common reporting period to enable a more accurate analysis of spending trends.
-* Calculate YTD Budget and Budget Utilization % to enable a more comprehensive budget variance analysis.
-* Investigate the reasons behind the decreases in YTD Actual in 6 CC+Category combinations.
-* Review the Full-Year Forecast values for 12 Cost Centres with varying values across rows/snapshots.
 
-**Data Quality & Validation Status**
+      VALIDATION STATUS: PASSED
+      - All reconciliation checks passed.
 
-The analysis highlights several data quality and validation issues, including:
+      DATA QUALITY NOTES:
+      - YTD Actual is cumulative spending through each reporting month.
+      - Approved Budget reporting basis is not yet established; budget variance
+        and utilization analysis are not performed.
+      - Reporting dates are mixed across Cost Centre + Category combinations;
+        latest available record per combination is used.
+      - Clustering results are exploratory and not presented as financial risks.
 
-* No common reporting period exists across all 54 CC+Category combinations.
-* YTD Actual decreases detected in 6 CC+Category combinations.
-* 12 Cost Centres have varying Full-Year Forecast values across rows/snapshots.
-
-These issues require attention to ensure the accuracy and reliability of the analysis.
+      Full narrative saved to: C:/Python/AI-DataSuite/Data-to-Intelligence/expense_results\expense_narrative.txt
