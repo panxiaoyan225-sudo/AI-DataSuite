@@ -1,0 +1,3 @@
+AUTONOMOUS NARRATIVE (local fallback — Ollama unavailable)
+------------------------------------------------------------
+The healthcare facility pipeline ingested and validated several source tables from the pipeline database. Facilities were summarized by county, type, and licensed capacity, and CMS overall star ratings were profiled where available. The structured summary above provides the observed facility counts, capacity totals, and rating distribution. Review the Excel and HTML reports for the full clean dataset and per-dimension breakdowns.

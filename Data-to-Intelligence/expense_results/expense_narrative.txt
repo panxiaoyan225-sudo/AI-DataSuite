@@ -1,75 +1,46 @@
-[LOCAL FALLBACK - Ollama llama3.1:latest was not available]
+**Executive Summary**
 
-      The Autonomous Expense Pipeline compute stage completed successfully.
-      The LLM narrative could not be generated because Ollama was unreachable
-      or the required model was not loaded.
+The Autonomous Expense Pipeline analysis reveals a total expense of $15,076,280 as of the current reporting month, which is below the approved budget of $34,423,000. The highest spending business unit is Corporate Services, with a total expense of $4,506,400. The top 10 cost centres by expense are dominated by Corporate Services and Technology Services. The analysis highlights the need for further investigation into the spending patterns of the Corporate Services business unit and the Technology Services cost centres.
 
-      To get the full LLM-generated narrative:
-        1. Start Ollama:       ollama serve
-        2. Pull the model:     ollama pull llama3.1:latest
-        3. Re-run this pipeline cell.
+**Key Insights**
 
-      ---- COMPUTE STAGE SUMMARY (from Python, not LLM) ----
+* The total expense of $15,076,280 is below the approved budget of $34,423,000.
+* The highest spending business unit is Corporate Services, with a total expense of $4,506,400.
+* The top 10 cost centres by expense are dominated by Corporate Services and Technology Services.
+* The expense category breakdown is excluded due to unstandardized source labels.
+* Budget-related analysis is not performed due to the lack of a reporting basis for the YTD Budget.
 
-      Data source: MySQL pipeline.Expense (98 expense records)
-      Reporting period: Mixed dates (latest available record per Cost Centre + Expense Category combination)
-      Data grain: Cost Centre + Reporting Month + Expense Category
-      Fiscal Year: 2026
-      Business Units: 4 | Cost Centres: 12
-      Expense Categories: 9 | Funding Types: 3
+**Spending Trends**
 
-      OVERALL SPEND:
-      - Total YTD Actual: $12,791,480
-      - Approved Budget (distinct per combination): $26,860,000
-      - Full-Year Forecast: $20,905,220
+The spending trends are not available for analysis due to the lack of a monthly trend. However, the YTD Actual is cumulative, and monthly expenses can be derived from month-over-month differences.
 
-      SPEND BY BUSINESS UNIT:
-        - Technology Services: $4,059,080 ($7,680,000 budget)
-- Corporate Services: $3,780,900 ($7,848,000 budget)
-- Financial Operations: $3,410,900 ($7,483,000 budget)
-- People and Culture: $1,540,600 ($3,849,000 budget)
+**Budget Variance Analysis**
 
+Budget variance analysis is not performed due to the lack of a YTD Budget reporting basis. The YTD Budget Variance and Budget Utilization % are not calculated.
 
-      SPEND BY EXPENSE CATEGORY:
-        - Salaries: $5,764,200 ($13,041,000 budget)
-- Capital: $2,771,700 ($5,604,000 budget)
-- Consulting: $1,936,800 ($3,940,000 budget)
-- Technology: $1,252,780 ($2,310,000 budget)
-- Operations: $413,300 ($680,000 budget)
-- Training: $299,200 ($592,000 budget)
-- Travel: $281,400 ($517,000 budget)
-- Professional services: $53,400 ($88,000 budget)
-- Consultants: $18,700 ($88,000 budget)
+**Cost Centre Observations**
 
+The top 10 cost centres by expense are:
 
-      SPEND BY FUNDING TYPE:
-        - Temporary: $4,763,800 ($9,744,000 budget)
-- Core: $4,086,880 ($8,943,000 budget)
-- Strategic Initiative: $3,940,800 ($8,173,000 budget)
+1. CS100 (Corporate Services): Total Expense $2,123,100
+2. TS300 (Technology Services): Total Expense $1,953,080
+3. FO100 (Financial Operations): Total Expense $1,738,800
+4. FO200 (Financial Operations): Total Expense $1,628,500
+5. CS300 (Corporate Services): Total Expense $1,557,400
+6. TS200 (Technology Services): Total Expense $1,458,600
+7. FO300 (Financial Operations): Total Expense $871,000
+8. PC300 (People and Culture): Total Expense $865,000
+9. CS200 (Corporate Services): Total Expense $825,900
+10. PC200 (People and Culture): Total Expense $760,800
 
+**Recommendations**
 
-      TOP 10 COST CENTRES:
-        - CS100 (Corporate Services): $2,123,100
-- TS300 (Technology Services): $1,918,980
-- FO100 (Financial Operations): $1,591,200
-- TS200 (Technology Services): $1,458,600
-- FO200 (Financial Operations): $1,174,300
-- CS300 (Corporate Services): $1,089,000
-- TS100 (Technology Services): $681,500
-- FO300 (Financial Operations): $645,400
-- PC100 (People and Culture): $571,700
-- CS200 (Corporate Services): $568,800
+Based on the analysis, it is recommended that further investigation be conducted into the spending patterns of the Corporate Services business unit and the Technology Services cost centres. Additionally, the lack of a reporting basis for the YTD Budget and the exclusion of the expense category breakdown due to unstandardized source labels should be addressed to enable more comprehensive analysis.
 
+**Data Quality & Validation Status**
 
-      VALIDATION STATUS: PASSED
-      - All reconciliation checks passed.
+All reconciliation checks have passed, but there are warnings related to the varying Full-Year Forecast values across rows for 12 Cost Centres.
 
-      DATA QUALITY NOTES:
-      - YTD Actual is cumulative spending through each reporting month.
-      - Approved Budget reporting basis is not yet established; budget variance
-        and utilization analysis are not performed.
-      - Reporting dates are mixed across Cost Centre + Category combinations;
-        latest available record per combination is used.
-      - Clustering results are exploratory and not presented as financial risks.
+**Analytical Limitations**
 
-      Full narrative saved to: C:/Python/AI-DataSuite/Data-to-Intelligence/expense_results\expense_narrative.txt
+The analysis is limited by the lack of a reporting basis for the YTD Budget, the exclusion of the expense category breakdown due to unstandardized source labels, and the exploratory nature of the clustering results.

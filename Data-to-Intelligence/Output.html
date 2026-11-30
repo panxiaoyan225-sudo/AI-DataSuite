@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Cue</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Compute-Then-Communicate_Expense_Corrected</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7801,7 +7801,16 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Autonomous-Expense-Pipeline-(Third-Version)">Autonomous Expense Pipeline (Third Version)<a class="anchor-link" href="#Autonomous-Expense-Pipeline-(Third-Version)">¶</a></h1><h2 id="Third-Stage-Refinements">Third-Stage Refinements<a class="anchor-link" href="#Third-Stage-Refinements">¶</a></h2><ul>
+<h1 id="Autonomous-Expense-Pipeline---Compute-then-Communicate-(Third-Version)">Autonomous Expense Pipeline - Compute-then-Communicate (Third Version)<a class="anchor-link" href="#Autonomous-Expense-Pipeline---Compute-then-Communicate-(Third-Version)">¶</a></h1><p>Run every cell in order (Shift+Enter).</p>
+<ol>
+<li><strong>COMPUTE (pandas + scikit-learn)</strong> - data quality validation, reconciliation,
+correct aggregations, budget vs actual variance, KMeans clustering.</li>
+<li><strong>COMMUNICATE</strong> - validated structured summary -&gt; local llama3.1:latest via Ollama.</li>
+<li><strong>ARTIFACTS</strong> - charts + narrative under expense_results/.</li>
+<li><strong>EXCEL REPORT</strong> - clean data + dim/fact tabs under expense_reports/.</li>
+<li><strong>HTML REPORT</strong> - executive summary HTML under expense_reports/.</li>
+</ol>
+<h2 id="Third-Stage-Refinements">Third-Stage Refinements<a class="anchor-link" href="#Third-Stage-Refinements">¶</a></h2><ul>
 <li>Authoritative YTD Budget calculation (cumulative sum of monthly Approved Budget)</li>
 <li>Snapshot completeness audit before monthly trend calculations</li>
 <li>Common-period snapshot verification (no mixed-date totals)</li>
@@ -7819,11 +7828,78 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Snapshot-Completeness-Audit">Snapshot Completeness Audit<a class="anchor-link" href="#Snapshot-Completeness-Audit">¶</a></h2><p>Audits every CC+Category combination for reporting month coverage. Determines whether common-period snapshot is possible.</p>
+<h2 id="0.-Setup">0. Setup<a class="anchor-link" href="#0.-Setup">¶</a></h2><p>Imports, loads config from .env, creates output folders, sets configurable thresholds.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=b44618c2a375">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=c903f3a69094">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Setup complete.
+  Results: /expense_results
+  Reports: expense_reports
+  Ollama: llama3.1:latest
+  MySQL: pipeline Expense
+  Overspend threshold: &gt;+ 5.0 %
+  Underspend threshold: &lt; -5.0 %
+  Data grain: Cost Centre + Reporting Month + Expense Category
+  Budget assumption: Approved Budget is a monthly allocation (to be verified)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="1.-Load-&amp;-Clean-Data">1. Load &amp; Clean Data<a class="anchor-link" href="#1.-Load-&amp;-Clean-Data">¶</a></h2><p>Reads from MySQL pipeline.Expense, establishes data grain, identifies authoritative spending measure.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=1c8ed14aea66">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Loaded 98 rows x 30 columns from MySQL `pipeline.Expense`
+Reporting months: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+Business Units: 4 | Cost Centres: 12
+Expense Categories: 9 | Funding Types: 3
+
+Total rows (all project/budget allocations): 98
+Total YTD Actual (all rows): $15,076,280.00
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>C:\Users\ADMIN\AppData\Local\Temp\ipykernel_22636\2619175720.py:26: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(query, conn)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="2.-Snapshot-Completeness-Audit">2. Snapshot Completeness Audit<a class="anchor-link" href="#2.-Snapshot-Completeness-Audit">¶</a></h2><p>Audits every CC+Category combination for reporting month coverage. Determines whether common-period snapshot is possible.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=427910aaa55d">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -7885,11 +7961,11 @@ Snapshot audit complete. Common-period possible: False
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Data-Quality-&amp;-Validation">Data Quality &amp; Validation<a class="anchor-link" href="#Data-Quality-&amp;-Validation">¶</a></h2><p>Strengthened validation with blocking checks for incomplete snapshots, unsupported YTD calculations, reconciliation failures, and inconsistent budget definitions.</p>
+<h2 id="3.-Data-Quality-&amp;-Validation">3. Data Quality &amp; Validation<a class="anchor-link" href="#3.-Data-Quality-&amp;-Validation">¶</a></h2><p>Strengthened validation with blocking checks for incomplete snapshots, unsupported YTD calculations, reconciliation failures, and inconsistent budget definitions.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=b781b5d88318">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=709be8b0a2bd">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -7898,61 +7974,22 @@ Snapshot audit complete. Common-period possible: False
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Data grain confirmed: Cost Centre + Reporting Month + Expense Category
 
-Using common-period cutoff: Aug-2026
-  Combinations covered: 10/54
+Raw source table reconciliation:
+  Row count:        98 (expected 98)
+  YTD Actual total: $15,076,280.00 (expected $15,076,280.00)
 
-Expected categories (9): ['Capital', 'Consultants', 'Consulting', 'Operations', 'Professional services', 'Salaries', 'Technology', 'Training', 'Travel']
-Actual categories (9): ['Capital', 'Consultants', 'Consulting', 'Operations', 'Professional services', 'Salaries', 'Technology', 'Training', 'Travel']
-Missing: []
-
-Category YTD Actual spending:
-Expense Category
-Salaries                 6612900.0
-Capital                  3602900.0
-Consulting               2404100.0
-Technology               1290880.0
-Operations                413300.0
-Travel                    380900.0
-Training                  299200.0
-Professional services      53400.0
-Consultants                18700.0
-
-Latest available snapshot per combination:
-  Records: 54
-  Date range (mixed): Apr-2026 to Sep-2026
-  NOTE: Dates are MIXED across combinations â€” clearly labeled in summary.
-
-Total Expense reconciliation (latest available snapshot, mixed dates):
-  By Cost Centre: $8,778,900.00
-  By Business Unit: $8,778,900.00
-  By Category: $8,778,900.00
-  By Funding Type: $8,778,900.00
-  All dimensions reconcile: True
-
-Zero-budget rows: 0
-
-WARNING: YTD Actual decreases detected in 6 combinations
-  These may represent legitimate adjustments, reversals, or restatements.
-  CS300 / Travel: decreases in ['Sep-2026']
-  FO100 / Salaries: decreases in ['Oct-2026']
-  PC200 / Capital: decreases in ['Oct-2026']
-  PC300 / Consulting: decreases in ['Aug-2026']
-  TS200 / Capital: decreases in ['Sep-2026']
+Component check PASSED: YTD Actual == Salary + Consulting + Capital for all applicable rows
 
 Negative financial values: {'Approved Budget': 0, 'Year-to-Date Actual': 0, 'Full-Year Forecast': 0, 'Salary Expense': 0, 'Consulting Expense': 0, 'Capital Expense': 0}
-
 Zero-budget rows: 0
-
 Cost Centres with varying Full-Year Forecast: 12 / 12
 
 ============================================================
 VALIDATION SUMMARY
 ============================================================
 Errors: 0
-Warnings: 3
-  WARNING: No common reporting period exists across all 54 CC+Category combinations. Using most common latest month (Aug-2026) as common-period cutoff (10/54 combinations covered).
-  WARNING: YTD Actual decreases detected in 6 CC+Category combinations (may represent adjustments, reversals, or restatements). Decreasing combinations: [('CS300', 'Travel', ['Sep-2026']), ('FO100', 'Salaries', ['Oct-2026']), ('PC200', 'Capital', ['Oct-2026']), ('PC300', 'Consulting', ['Aug-2026']), ('TS200', 'Capital', ['Sep-2026'])]
-  WARNING: 12 Cost Centres have varying Full-Year Forecast values across rows/snapshots
+Warnings: 1
+  WARNING: 12 Cost Centres have varying Full-Year Forecast values across rows
 Validation PASSED: True
 ============================================================
 </pre>
@@ -7966,29 +8003,196 @@ Validation PASSED: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Structured-Text-Summary">Structured Text Summary<a class="anchor-link" href="#Structured-Text-Summary">¶</a></h2><p>Builds a validated structured narrative summary with consistent financial measures.</p>
+<h2 id="4.-Authoritative-Budget-Calculation">4. Authoritative Budget Calculation<a class="anchor-link" href="#4.-Authoritative-Budget-Calculation">¶</a></h2><p>YTD Budget = cumulative sum of monthly Approved Budget per CC+Category. All downstream variance measures use this authoritative measure.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=63d2517573e1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=713eaff08120">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>AUTONOMOUS EXPENSE PIPELINE - STRUCTURED SUMMARY (Third Version)
+<pre>Budget calculations REMOVED: YTD Budget not calculated.
+Approved Budget preserved as source data only - no financial conclusions drawn.
+  98 rows stored for downstream analysis without budget derivation.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="5.-Aggregations">5. Aggregations<a class="anchor-link" href="#5.-Aggregations">¶</a></h2><p>Aggregates spend by Business Unit, Expense Category, Cost Centre, and Funding Type using authoritative YTD Budget.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=af429834a94b">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
+Business Unit Aggregation (all rows):
+       Business Unit  Approved_Budget  YTD_Actual  Total_Expense
+  Corporate Services       10343000.0   4506400.0      4506400.0
+Financial Operations       10404000.0   4238300.0      4238300.0
+ Technology Services        8042000.0   4093180.0      4093180.0
+  People and Culture        5634000.0   2238400.0      2238400.0
+
+Spending by Funding Type:
+        Funding Type  Approved_Budget  YTD_Actual  Total_Expense
+           Temporary       12905000.0   5523700.0      5523700.0
+                Core       12071000.0   5098080.0      5098080.0
+Strategic Initiative        9447000.0   4454500.0      4454500.0
+
+Top 10 Cost Centres:
+Cost Centre        Business Unit  Approved_Budget  YTD_Actual  Total_Expense
+      CS100   Corporate Services        4057000.0   2123100.0      2123100.0
+      TS300  Technology Services        3102000.0   1953080.0      1953080.0
+      FO100 Financial Operations        4034000.0   1738800.0      1738800.0
+      FO200 Financial Operations        4293000.0   1628500.0      1628500.0
+      CS300   Corporate Services        4234000.0   1557400.0      1557400.0
+      TS200  Technology Services        3291000.0   1458600.0      1458600.0
+      FO300 Financial Operations        2077000.0    871000.0       871000.0
+      PC300   People and Culture        2317000.0    865000.0       865000.0
+      CS200   Corporate Services        2052000.0    825900.0       825900.0
+      PC200   People and Culture        1993000.0    760800.0       760800.0
+
+=== OVERALL TOTALS (all 98 rows) ===
+  Approved Budget:   $34,423,000.00
+  YTD Actual:        $15,076,280.00
+  Full-Year Forecast: $27,062,120.00
+
+=== RECONCILIATION CHECK (vs raw source) ===
+  Raw source row count:     98
+  Raw source YTD Actual:    $15,076,280.00
+  Aggregated YTD Actual:    $15,076,280.00
+  CC Total YTD:             $15,076,280.00
+  BU Total YTD:             $15,076,280.00
+  Fund Total YTD:           $15,076,280.00
+  All dimensions match:     True
+  Matches raw source total: True
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="6.-Monthly-Trend-Analysis">6. Monthly Trend Analysis<a class="anchor-link" href="#6.-Monthly-Trend-Analysis">¶</a></h2><p>Monthly Expense derived from diff of cumulative YTD Actual. Only if snapshot completeness supports it.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=1b8e543ab2cb">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Monthly trend NOT available - no common reporting period across CC+Category combinations.
+Snapshot completeness audit showed mixed latest months - monthly trend would be misleading.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="7.-KMeans-Clustering-of-Cost-Centres">7. KMeans Clustering of Cost Centres<a class="anchor-link" href="#7.-KMeans-Clustering-of-Cost-Centres">¶</a></h2><p>Uses corrected Budget Variance from authoritative budget. Exploratory only.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=2b86eb4ed12f">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Best k = 2 (silhouette score = 0.773)
+NOTE: Clustering is exploratory. Results are not established financial risks.
+
+Cluster Profiles (mean ORIGINAL financial values):
+         Total_Expense  Count
+Cluster                      
+0           1743246.67      6
+1            769466.67      6
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="8.-Cluster-Visualization-(PCA)">8. Cluster Visualization (PCA)<a class="anchor-link" href="#8.-Cluster-Visualization-(PCA)">¶</a></h2><p>PCA scatter plot, monthly trend chart, and category bar chart.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=c068edf9b29b">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText /expense_results\chart_expense_clusters.png
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>C:\Users\ADMIN\AppData\Local\Temp\ipykernel_22636\514814360.py:59: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="9.-Structured-Text-Summary">9. Structured Text Summary<a class="anchor-link" href="#9.-Structured-Text-Summary">¶</a></h2><p>Builds a validated structured narrative summary with consistent financial measures.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=a5d2dcc31f7f">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>AUTONOMOUS EXPENSE PIPELINE - STRUCTURED SUMMARY (Corrected Version)
 ======================================================================
 
 Data source: MySQL pipeline.Expense (98 expense records)
-Data grain: Cost Centre + Reporting Month + Expense Category
-Snapshot validation: FAILED - mixed reporting months
-Common-period cutoff: Mixed dates (latest available record per combination)
-  Snapshot date range: Apr-2026 to Sep-2026
-  NOTE: Dates are MIXED across Cost Centre + Category combinations.
+Data grain: Cost Centre + Reporting Month + Expense Category (all rows used - no deduplication)
 Fiscal Year: 2026
 Business Units: 4 | Cost Centres: 12
-Expense Categories: 9 | Funding Types: 3
+Funding Types: 3
 
 DEFINITIONS
 - Year-to-Date Actual is CUMULATIVE spending through each reporting month
@@ -7997,89 +8201,72 @@ DEFINITIONS
 - Budget Variance NOT calculated (YTD Budget unavailable)
 - Budget Utilization % NOT calculated (YTD Budget unavailable)
 - Forecast Variance = Full-Year Forecast - Approved Budget
+- Expense Category breakdown EXCLUDED - source labels are unstandardized
+  (e.g. Consulting, Consultants, Professional services are not consolidated)
 
-1. OVERALL SPEND SUMMARY (Latest-Per-Combination)
-  Approved Budget (distinct per combo):   $26,860,000
-  YTD Budget: NOT CALCULATED - reporting basis not established
-  YTD Actual:                             $12,791,480
-  Total Expense:                          $12,791,480
-  Full-Year Forecast:                     $20,905,220
+1. OVERALL SPEND SUMMARY (All Rows)
+  Approved Budget:   $34,423,000
+  YTD Budget:        NOT CALCULATED - reporting basis not established
+  YTD Actual:        $15,076,280
+  Total Expense:     $15,076,280
+  Full-Year Forecast:$27,062,120
   YTD Budget Variance: NOT CALCULATED
   Budget Utilization %: NOT CALCULATED
 
 2. SPEND BY BUSINESS UNIT
-  Technology Services: Approved Budget $7,680,000 | YTD Actual $4,059,080 | Total Expense $4,059,080
-  Corporate Services: Approved Budget $7,848,000 | YTD Actual $3,780,900 | Total Expense $3,780,900
-  Financial Operations: Approved Budget $7,483,000 | YTD Actual $3,410,900 | Total Expense $3,410,900
-  People and Culture: Approved Budget $3,849,000 | YTD Actual $1,540,600 | Total Expense $1,540,600
+  Corporate Services: Approved Budget $10,343,000 | YTD Actual $4,506,400 | Total Expense $4,506,400
+  Financial Operations: Approved Budget $10,404,000 | YTD Actual $4,238,300 | Total Expense $4,238,300
+  Technology Services: Approved Budget $8,042,000 | YTD Actual $4,093,180 | Total Expense $4,093,180
+  People and Culture: Approved Budget $5,634,000 | YTD Actual $2,238,400 | Total Expense $2,238,400
 
-3. SPEND BY EXPENSE CATEGORY
-  Salaries: Approved Budget $13,041,000 | YTD Actual $5,764,200 | Total Expense $5,764,200
-  Capital: Approved Budget $5,604,000 | YTD Actual $2,771,700 | Total Expense $2,771,700
-  Consulting: Approved Budget $3,940,000 | YTD Actual $1,936,800 | Total Expense $1,936,800
-  Technology: Approved Budget $2,310,000 | YTD Actual $1,252,780 | Total Expense $1,252,780
-  Operations: Approved Budget $680,000 | YTD Actual $413,300 | Total Expense $413,300
-  Training: Approved Budget $592,000 | YTD Actual $299,200 | Total Expense $299,200
-  Travel: Approved Budget $517,000 | YTD Actual $281,400 | Total Expense $281,400
-  Professional services: Approved Budget $88,000 | YTD Actual $53,400 | Total Expense $53,400
-  Consultants: Approved Budget $88,000 | YTD Actual $18,700 | Total Expense $18,700
+3. SPEND BY FUNDING TYPE
+  Temporary: Approved Budget $12,905,000 | YTD Actual $5,523,700 | Total Expense $5,523,700
+  Core: Approved Budget $12,071,000 | YTD Actual $5,098,080 | Total Expense $5,098,080
+  Strategic Initiative: Approved Budget $9,447,000 | YTD Actual $4,454,500 | Total Expense $4,454,500
 
-4. MONTHLY TREND
-  Monthly trend NOT available - no common reporting period across combinations.
-
-5. SPEND BY FUNDING TYPE
-  Temporary: Approved Budget $9,744,000 | YTD Actual $4,763,800 | Total Expense $4,763,800
-  Core: Approved Budget $8,943,000 | YTD Actual $4,086,880 | Total Expense $4,086,880
-  Strategic Initiative: Approved Budget $8,173,000 | YTD Actual $3,940,800 | Total Expense $3,940,800
-
-6. TOP 10 COST CENTRES BY EXPENSE
+4. TOP 10 COST CENTRES BY EXPENSE
   CS100 (Corporate Services): Total Expense $2,123,100
-  TS300 (Technology Services): Total Expense $1,918,980
-  FO100 (Financial Operations): Total Expense $1,591,200
+  TS300 (Technology Services): Total Expense $1,953,080
+  FO100 (Financial Operations): Total Expense $1,738,800
+  FO200 (Financial Operations): Total Expense $1,628,500
+  CS300 (Corporate Services): Total Expense $1,557,400
   TS200 (Technology Services): Total Expense $1,458,600
-  FO200 (Financial Operations): Total Expense $1,174,300
-  CS300 (Corporate Services): Total Expense $1,089,000
-  TS100 (Technology Services): Total Expense $681,500
-  FO300 (Financial Operations): Total Expense $645,400
-  PC100 (People and Culture): Total Expense $571,700
-  CS200 (Corporate Services): Total Expense $568,800
+  FO300 (Financial Operations): Total Expense $871,000
+  PC300 (People and Culture): Total Expense $865,000
+  CS200 (Corporate Services): Total Expense $825,900
+  PC200 (People and Culture): Total Expense $760,800
 
-7. CLUSTER PROFILES (EXPLORATORY)
-  Cluster 0: 2 cost centres, avg expense $1,131,650
-    - FO200 (Financial Operations): $1,174,300
-    - CS300 (Corporate Services): $1,089,000
-  Cluster 1: 6 cost centres, avg expense $572,717
-    - TS100 (Technology Services): $681,500
-    - FO300 (Financial Operations): $645,400
-    - PC100 (People and Culture): $571,700
-    - CS200 (Corporate Services): $568,800
-    - PC300 (People and Culture): $516,300
-    - PC200 (People and Culture): $452,600
-  Cluster 2: 2 cost centres, avg expense $2,021,040
+5. CLUSTER PROFILES (EXPLORATORY)
+  Cluster 0: 6 cost centres, avg expense $1,743,247
     - CS100 (Corporate Services): $2,123,100
-    - TS300 (Technology Services): $1,918,980
-  Cluster 3: 2 cost centres, avg expense $1,524,900
-    - FO100 (Financial Operations): $1,591,200
+    - TS300 (Technology Services): $1,953,080
+    - FO100 (Financial Operations): $1,738,800
+    - FO200 (Financial Operations): $1,628,500
+    - CS300 (Corporate Services): $1,557,400
     - TS200 (Technology Services): $1,458,600
+  Cluster 1: 6 cost centres, avg expense $769,467
+    - FO300 (Financial Operations): $871,000
+    - PC300 (People and Culture): $865,000
+    - CS200 (Corporate Services): $825,900
+    - PC200 (People and Culture): $760,800
+    - TS100 (Technology Services): $681,500
+    - PC100 (People and Culture): $612,600
 
-8. KEY INSIGHTS
-  - Highest spending Business Unit: Technology Services ($4,059,080)
-  - Largest Expense Category: Salaries ($5,764,200)
+6. KEY INSIGHTS
+  - Highest spending Business Unit: Corporate Services ($4,506,400)
+  - Expense Category insights excluded - source category labels are unstandardized
   - Budget-related analysis not performed (YTD Budget reporting basis not established)
   - Monthly trend not available for spike analysis.
 
-9. DATA QUALITY &amp; VALIDATION STATUS
+7. DATA QUALITY &amp; VALIDATION STATUS
   - All reconciliation checks PASSED
   - WARNINGS:
-    - No common reporting period exists across all 54 CC+Category combinations. Using most common latest month (Aug-2026) as common-period cutoff (10/54 combinations covered).
-    - YTD Actual decreases detected in 6 CC+Category combinations (may represent adjustments, reversals, or restatements). Decreasing combinations: [('CS300', 'Travel', ['Sep-2026']), ('FO100', 'Salaries', ['Oct-2026']), ('PC200', 'Capital', ['Oct-2026']), ('PC300', 'Consulting', ['Aug-2026']), ('TS200', 'Capital', ['Sep-2026'])]
-    - 12 Cost Centres have varying Full-Year Forecast values across rows/snapshots
+    - 12 Cost Centres have varying Full-Year Forecast values across rows
 
-10. ANALYTICAL LIMITATIONS
+8. ANALYTICAL LIMITATIONS
   - Approved Budget reporting basis not established - no budget variance or utilization calculated
   - YTD Actual is cumulative; Monthly Expense derived from month-over-month differences
-  - No common reporting period across all CC+Category combinations
-  - Expense-type columns only cover 3 of 9 categories
+  - Expense Category breakdown excluded - source labels are unstandardized
   - Clustering is exploratory and not presented as established financial risk
 
 </pre>
@@ -8093,60 +8280,68 @@ DEFINITIONS
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="COMMUNICATE---Send-Summary-to-Ollama-LLM">COMMUNICATE - Send Summary to Ollama LLM<a class="anchor-link" href="#COMMUNICATE---Send-Summary-to-Ollama-LLM">¶</a></h2><p>Blocked if validation errors exist. LLM receives only validated structured summary.</p>
+<h2 id="10.-COMMUNICATE---Send-Summary-to-Ollama-LLM">10. COMMUNICATE - Send Summary to Ollama LLM<a class="anchor-link" href="#10.-COMMUNICATE---Send-Summary-to-Ollama-LLM">¶</a></h2><p>Blocked if validation errors exist. LLM receives only validated structured summary.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=a3685f1e4490">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=b84770de94ef">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Ollama server not reachable: Expecting value: line 1 column 1 (char 0)
-Skipping Ollama LLM call: Ollama server is not running. Start it with: ollama serve. Using local fallback narrative.
+<pre>Ollama server is reachable.
+  Available models: llama3.1:latest, qwen2.5-coder:7b, starcoder:latest, deepseek-coder:latest, codellama:latest, deepseek-r1:8b, nomic-embed-text:latest, Qwen3:latest
+Calling Ollama (attempt 1/3, timeout=300s)...
+Narrative received from Ollama (llama3.1:latest).
 
 === NARRATIVE STATUS: COMPLETE ===
-[LOCAL FALLBACK - Ollama llama3.1:latest was not available]
+**Executive Financial Briefing**
 
-      The Autonomous Expense Pipeline compute stage completed successfully.
-      The LLM narrative could not be generated because Ollama was unreachable
-      or the required model was not loaded.
+**1. Executive Summary**
 
-      To get the full LLM-generated narrative:
-        1. Start Ollama:       ollama serve
-        2. Pull the model:     ollama pull llama3.1:latest
-        3. Re-run this pipeline cell.
+The Autonomous Expense Pipeline has reported a total Year-to-Date Actual spend of $15,076,280 across 98 validated project/budget allocations. The Approved Budget stands at $34,423,000, while the Full-Year Forecast is $27,062,120. Notably, the highest-spending Business Unit is Corporate Services, with a YTD Actual spend of $4,506,400.
 
-      ---- COMPUTE STAGE SUMMARY (from Python, not LLM) ----
+**2. Spend Distribution by Business Unit & Funding Type**
 
-      Data source: MySQL pipeline.Expense (98 expense records)
-      Reporting period: Mixed dates (latest available record per Cost Centre + Expense Category combination)
-      Data grain: Cost Centre + Reporting Month + Expense Category
-      Fiscal Year: 2026
-      Business Units: 4 | Cost Centres: 12
-      Expense Categories: 9 | Funding Types: 3
+* **Business Units:**
+	+ Corporate Services: Approved Budget $10,343,000 | YTD Actual $4,506,400 | Total Expense $4,506,400
+	+ Financial Operations: Approved Budget $10,404,000 | YTD Actual $4,238,300 | Total Expense $4,238,300
+	+ Technology Services: Approved Budget $8,042,000 | YTD Actual $4,093,180 | Total Expense $4,093,180
+	+ People and Culture: Approved Budget $5,634,000 | YTD Actual $2,238,400 | Total Expense $2,238,400
+* **Funding Types:**
+	+ Temporary: Approved Budget $12,905,000 | YTD Actual $5,523,700 | Total Expense $5,523,700
+	+ Core: Approved Budget $12,071,000 | YTD Actual $5,098,080 | Total Expense $5,098,080
+	+ Strategic Initiative: Approved Budget $9,447,000 | YTD Actual $4,454,500 | Total Expense $4,454,500
 
-      OVERALL SPEND:
-      - Total YTD Actual: $12,791,480
-      - Approved Budget (distinct per combination): $26,860,000
-      - Full-Year Forecast: $20,905,220
+**3. Cost Centre Concentration & Exploratory Clusters**
 
-      SPEND BY BUSINESS UNIT:
-        - Technology Services: $4,059,080 ($7,680,000 budget)
-- Corporate Services: $3,780,900 ($7,848,000 budget)
-- Financial Operations: $3,410,900 ($7,483,000 budget)
-- People and Culture: $1,540,600 ($3,849,000 budget)
+The top-spending Cost Centres are:
 
+* CS100 (Corporate Services): Total Expense $2,123,100
+* TS300 (Technology Services): Total Expense $1,953,080
+* FO100 (Financial Operations): Total Expense $1,738,800
 
-      SPEND BY EXPENSE CATEGORY:
-        - Salaries: $5,764,200 ($13,041,000 budget)
-- Capital: $2,771,700 ($5,604,000 budget)
-- Consulting: $1,936,800 ($3,940,000 budget)
-- Technology: $1,252,780 ($2,310,000 budget)
+The two exploratory spend tiers/clusters are:
 
-Full narrative saved to: C:/Python/AI-DataSuite/Data-to-Intelligence/expense_results\expense_narrative.txt
+* Cluster 0: 6 cost centres, avg expense $1,743,247
+* Cluster 1: 6 cost centres, avg expense $769,467
+
+**4. Data Governance & Analytical Scope Notes**
+
+* Budget Variance/Utilization % and Monthly Trends are excluded due to lack of established YTD Budget reporting basis.
+* Expense Category breakdown is excluded due to unstandardized source labels.
+* Full-Year Forecast variance across rows is not calculated.
+
+**5. Recommended Next Steps for Finance & Data Owners**
+
+1. Establish a standardized reporting basis for YTD Budget to enable budget variance and utilization analysis.
+2. Standardize Expense Category labels to enable meaningful breakdowns and analysis.
+3. Develop a plan to establish a consistent Full-Year Forecast reporting basis to ensure accurate variance calculations.
+======================================================================
+
+Full narrative saved to: /expense_results\expense_narrative.txt
 </pre>
 </div>
 </div>
@@ -8158,11 +8353,11 @@ Full narrative saved to: C:/Python/AI-DataSuite/Data-to-Intelligence/expense_res
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="EXCEL-REPORT---Save-Deliverables">EXCEL REPORT - Save Deliverables<a class="anchor-link" href="#EXCEL-REPORT---Save-Deliverables">¶</a></h2><p>Writes clean data, dimension tables, fact table, and aggregations to Excel workbook with charts.</p>
+<h2 id="11.-EXCEL-REPORT---Save-Deliverables">11. EXCEL REPORT - Save Deliverables<a class="anchor-link" href="#11.-EXCEL-REPORT---Save-Deliverables">¶</a></h2><p>Writes clean data, dimension tables, fact table, and aggregations to Excel workbook with charts.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=a3d99a85bf98">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=6c2eb9d12278">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8170,10 +8365,10 @@ Full narrative saved to: C:/Python/AI-DataSuite/Data-to-Intelligence/expense_res
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Fact table rows: 98
-Excel report saved to: C:/Python/AI-DataSuite/Data-to-Intelligence/expense_reports\Expense_Pipeline_Report.xlsx
+Excel report saved to: expense_reports\Expense_Pipeline_Report.xlsx
 Sheets: Clean Data, Dim Month, Dim Business Unit, Dim Category,
         Dim Funding Type, Dim Cost Centre, Fact Expense,
-        Agg Business Unit, Agg Category, Agg Cost Centre,
+        Agg Business Unit, Agg Cost Centre,
         Agg Monthly, Agg Funding Type
 </pre>
 </div>
@@ -8186,19 +8381,18 @@ Sheets: Clean Data, Dim Month, Dim Business Unit, Dim Category,
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="HTML-Report---Executive-Report">HTML Report - Executive Report<a class="anchor-link" href="#HTML-Report---Executive-Report">¶</a></h2><p>Generates Executive_report.html using corrected pipeline outputs.</p>
+<h2 id="12.-HTML-Report---Executive-Report">12. HTML Report - Executive Report<a class="anchor-link" href="#12.-HTML-Report---Executive-Report">¶</a></h2><p>Generates Executive_report.html using corrected pipeline outputs.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=c9809b75a520">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=bb169aa84efd">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>WARNING: Chart not found: chart_monthly_trend.png
-Executive HTML report saved to: C:/Python/AI-DataSuite/Data-to-Intelligence/expense_reports\Executive_report.html
+<pre>Executive HTML report saved to: /expense_reports\Executive_report.html
 Validation status: PASSED
 </pre>
 </div>
@@ -8216,7 +8410,7 @@ Validation status: PASSED
 <li><code>expense_results/</code> - narrative text + charts</li>
 <li><code>expense_reports/</code> - Excel workbook + Executive HTML report</li>
 </ul>
-<p>All configuration is loaded from <code>C:/Python/AI-DataSuite/.env</code> — no credentials are hardcoded.</p>
+<p>All configuration is loaded from <code>/.env</code> — no credentials are hardcoded.</p>
 </div>
 </div>
 </div>

@@ -1,0 +1,42 @@
+**Executive Financial Briefing**
+
+**1. Executive Summary**
+
+The Autonomous Expense Pipeline has reported a total Year-to-Date Actual spend of $15,076,280 across 98 validated project/budget allocations. The Approved Budget stands at $34,423,000, while the Full-Year Forecast is $27,062,120. Notably, the highest-spending Business Unit is Corporate Services, with a YTD Actual spend of $4,506,400.
+
+**2. Spend Distribution by Business Unit & Funding Type**
+
+* **Business Units:**
+	+ Corporate Services: Approved Budget $10,343,000 | YTD Actual $4,506,400 | Total Expense $4,506,400
+	+ Financial Operations: Approved Budget $10,404,000 | YTD Actual $4,238,300 | Total Expense $4,238,300
+	+ Technology Services: Approved Budget $8,042,000 | YTD Actual $4,093,180 | Total Expense $4,093,180
+	+ People and Culture: Approved Budget $5,634,000 | YTD Actual $2,238,400 | Total Expense $2,238,400
+* **Funding Types:**
+	+ Temporary: Approved Budget $12,905,000 | YTD Actual $5,523,700 | Total Expense $5,523,700
+	+ Core: Approved Budget $12,071,000 | YTD Actual $5,098,080 | Total Expense $5,098,080
+	+ Strategic Initiative: Approved Budget $9,447,000 | YTD Actual $4,454,500 | Total Expense $4,454,500
+
+**3. Cost Centre Concentration & Exploratory Clusters**
+
+The top-spending Cost Centres are:
+
+* CS100 (Corporate Services): Total Expense $2,123,100
+* TS300 (Technology Services): Total Expense $1,953,080
+* FO100 (Financial Operations): Total Expense $1,738,800
+
+The two exploratory spend tiers/clusters are:
+
+* Cluster 0: 6 cost centres, avg expense $1,743,247
+* Cluster 1: 6 cost centres, avg expense $769,467
+
+**4. Data Governance & Analytical Scope Notes**
+
+* Budget Variance/Utilization % and Monthly Trends are excluded due to lack of established YTD Budget reporting basis.
+* Expense Category breakdown is excluded due to unstandardized source labels.
+* Full-Year Forecast variance across rows is not calculated.
+
+**5. Recommended Next Steps for Finance & Data Owners**
+
+1. Establish a standardized reporting basis for YTD Budget to enable budget variance and utilization analysis.
+2. Standardize Expense Category labels to enable meaningful breakdowns and analysis.
+3. Develop a plan to establish a consistent Full-Year Forecast reporting basis to ensure accurate variance calculations.
