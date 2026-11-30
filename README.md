@@ -22,7 +22,7 @@ So I built a self-driving workflow that connects data ingestion, engineering, va
 [**Report**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Report.html) — Agent-generated report. Exploratory, not a final financial report.
 
 **Building this changed how I see the future of work.**  
-A report today usually passes through several tools and several people. If a system can carry that whole chain reliably, much of that routine work will change. I'd rather say that plainly than avoid it.
+A report today usually passes through several tools and several people. If a system can carry that whole chain reliably, much of that routine work will change. I'd rather say that plainly than avoid it.  
 Making agents reliable takes deliberate work—there is no shortcut around guiding them to the right numbers. I have seen agents misread data and make mistakes just like humans. Someone still has to define the problem, test the assumptions, and correct the logic before the system can be trusted on its own.
 
 **Let agents drive the workflow. Keep human judgment. Deliver trusted intelligence.**
