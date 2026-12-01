@@ -7870,13 +7870,110 @@ correct aggregations, budget vs actual variance, KMeans clustering.</li>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Loaded 98 rows x 30 columns from MySQL `pipeline.Expense`
-Reporting months: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
-Business Units: 4 | Cost Centres: 12
-Expense Categories: 9 | Funding Types: 3
+<pre>Loaded 100 rows x 26 columns from MySQL `pipeline.Raw`
+Renamed 25 columns from DB format to original names
 
-Total rows (all project/budget allocations): 98
-Total YTD Actual (all rows): $15,076,280.00
+======================================================================
+STEP 0: STANDARDIZE WHITESPACE &amp; DATE FORMATS
+======================================================================
+  Normalized blanks/whitespace in 'Cost Centre Description': 2 cells affected
+  Normalized blanks/whitespace in 'Account Description': 1 cells affected
+  Normalized blanks/whitespace in 'Funding Type': 1 cells affected
+  Normalized blanks/whitespace in 'Project or Initiative': 17 cells affected
+  Normalized blanks/whitespace in 'Legacy Tracking Field': 82 cells affected
+
+Total whitespace/blank normalization cells: 103
+
+All 100 Reporting Month values parsed across 3 format(s)
+
+======================================================================
+STEP 1: REMOVE SUMMARY / SUBTOTAL ROWS
+======================================================================
+
+Removed 1 summary/subtotal row(s):
+  Cost Centre='TOTAL', Category='Subtotal', Month='May-2026', YTD Actual=$1,895,100.00
+
+After summary removal: 99 rows remaining
+
+======================================================================
+STEP 2: DEDUPLICATION ON FULL ALLOCATION KEY
+======================================================================
+
+Removing 1 duplicate allocation row(s) on key ['Cost Centre', 'Month Sort', 'Expense Category', 'Account', 'Funding Type', 'Project or Initiative', 'Year-to-Date Actual']:
+  {'Cost Centre': 'PC200', 'Month Sort': '2026-02', 'Expense Category': 'Capital', 'Account': 560100.0, 'Funding Type': 'Core', 'Project or Initiative': 'Financial Data Foundation', 'Year-to-Date Actual': 55300}, YTD Actual=$55,300.00
+
+After deduplication: 98 rows remaining
+
+======================================================================
+STEP 3: ORGANIZATIONAL MAPPING VALIDATION &amp; FIXES
+======================================================================
+
+Applied 1 Business Unit mapping fix(es):
+  Cost Centre='FO200': Business Unit 'Corporate Services' -&gt; 'Financial Operations' (Prefix FO maps to Financial Operations)
+
+Fixed 2 Cost Centre Description(s) using canonical lookup.
+
+======================================================================
+STEP 4: CATEGORY / ACCOUNT MAPPING AUDIT
+======================================================================
+
+Detected 4 category/account mapping anomaly(ies):
+  [Multiple Accounts per Category]
+    Category: Capital
+    Accounts: ['560200.0', '560100.0']
+    Count: 2
+    Details: Category 'Capital' maps to multiple accounts: [560200.0, 560100.0]
+  [Multiple Accounts per Category]
+    Category: Consulting
+    Accounts: ['520200.0', '520100.0']
+    Count: 2
+    Details: Category 'Consulting' maps to multiple accounts: [520200.0, 520100.0]
+  [Multiple Accounts per Category]
+    Category: Salaries
+    Accounts: ['510100.0', '510200.0']
+    Count: 2
+    Details: Category 'Salaries' maps to multiple accounts: [510100.0, 510200.0]
+  [Multiple Accounts per Category]
+    Category: Travel
+    Accounts: ['540100.0', '550100.0']
+    Count: 2
+    Details: Category 'Travel' maps to multiple accounts: [540100.0, 550100.0]
+
+======================================================================
+STEP 5: UNKNOWN ENTITY GUARDRAIL
+======================================================================
+
+No unknown entities detected. All Cost Centre prefixes and Business Units are recognized.
+
+======================================================================
+DATA CLEANING &amp; VALIDATION AUDIT LOG
+======================================================================
+
+1. Raw rows loaded: 100
+2. Summary/Subtotal rows removed: 1
+   Removed YTD Actual: $1,895,100.00
+   Removed Approved Budget: $3,802,000.00
+3. Duplicate rows removed: 1
+   Removed YTD Actual: $55,300.00
+   Deduplication key: ['Cost Centre', 'Month Sort', 'Expense Category', 'Account', 'Funding Type', 'Project or Initiative', 'Year-to-Date Actual']
+4. Date format standardizations: 103 cells normalized across 3 format(s)
+5. Organizational mapping fixes: 1 Business Unit fix(es), 2 Description fix(es)
+6. Category/Account mapping anomalies: 4
+
+======================================================================
+FINAL CLEAN DATASET
+======================================================================
+Total rows: 98
+Total YTD Actual: $15,076,280.00
+Total Approved Budget: $34,423,000.00
+Total Full-Year Forecast: $27,062,120.00
+Reporting Months: ['Apr-2026', 'Aug-2026', 'Feb-2026', 'Jan-2026', 'Jul-2026', 'Jun-2026', 'Mar-2026', 'May-2026', 'Oct-2026', 'Sep-2026']
+Business Units: 4
+Cost Centres: 12
+
+Source table: MySQL `pipeline.Raw`
+
+Data is clean and safe to use for downstream analysis.
 </pre>
 </div>
 </div>
