@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Compute-Then-Communicate_Expense_Corrected</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Expense_Corrected</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7802,14 +7802,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Autonomous-Expense-Pipeline (Third-Version)">Autonomous Expense Pipeline (Third Version)<a class="anchor-link" href="#Autonomous-Expense-Pipeline--(Third-Version)">¶</a></h1>
-<ol>
-<li><strong>COMPUTE</strong> - data quality validation, reconciliation,
-correct aggregations, budget vs actual variance, KMeans clustering.</li>
-<li><strong>COMMUNICATE</strong> - validated structured summary -&gt; local llama3.1:latest via Ollama.</li>
-<li><strong>ARTIFACTS</strong> - charts + narrative under expense_results/.</li>
-<li><strong>EXCEL REPORT</strong> - clean data + dim/fact tabs under expense_reports/.</li>
-<li><strong>HTML REPORT</strong> - executive summary HTML under expense_reports/.</li>
-</ol>
+
 <h2 id="Third-Stage-Refinements">Third-Stage Refinements<a class="anchor-link" href="#Third-Stage-Refinements">¶</a></h2><ul>
 <li>Authoritative YTD Budget calculation (cumulative sum of monthly Approved Budget)</li>
 <li>Snapshot completeness audit before monthly trend calculations</li>
@@ -7979,7 +7972,7 @@ Data is clean and safe to use for downstream analysis.
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>C:\Users\ADMIN\AppData\Local\Temp\ipykernel_22636\2619175720.py:26: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+<pre>AppData\Local\Temp\ipykernel_22636\2619175720.py:26: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
   df = pd.read_sql(query, conn)
 </pre>
 </div>
@@ -8258,7 +8251,8 @@ Cluster
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>C:\Users\ADMIN\AppData\Local\Temp\ipykernel_22636\514814360.py:59: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>
+\AppData\Local\Temp\ipykernel_22636\514814360.py:59: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
