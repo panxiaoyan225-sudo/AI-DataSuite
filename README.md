@@ -31,7 +31,7 @@ Making agents reliable takes deliberate work—there is no shortcut around guidi
 
 <img src="Multi_agents.png" alt="Multi-agent system architecture" style="max-width:100%;height:auto;">
 
-The repository includes work with **OpenClaw** and multi-agent workflows. The architecture explores how distinct agents can carry out assigned responsibilities, coordinate through an orchestration layer, and return work for human review.
+The architecture explores how distinct agents can carry out assigned responsibilities, coordinate through an orchestration layer, and return work for human review.
 
 The emphasis is on more than agent execution:
 
@@ -71,10 +71,11 @@ The repository also contains the technical building blocks used by knowledge-ori
 | Local RAG | LangChain with Ollama |
 | Semantic search | Embedding-based document retrieval |
 
-These components support local semantic search and retrieval-augmented generation. They are related to, but distinct from, the more focused  **Custom Agentic_RAG_Pipeline** which demonstrates retrieval planning, source prioritization, and evidence evaluation in one end-to-end workflow. Explore the Architecture of [Custom Agentic RAG ](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline) .
+These components support local semantic search and retrieval-augmented generation. They are related to, but distinct from, the more focused  **Custom Agentic_RAG_Pipeline** which demonstrates retrieval planning, source prioritization, and evidence evaluation in one end-to-end workflow: [Custom Agentic RAG ](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline) .
+
 ## 5. Additional applied AI modules
 
-The repository includes smaller applications that explore other ways AI can support information work:
+Smaller applications that explore other ways AI can support information work:
 
 - **NLP and text analysis:** sentiment analysis and text classification using Hugging Face Transformers.
 - **Financial applications:** a Streamlit stock-analysis application using LSTM, and a Gemini function-calling agent that retrieves market information through `yfinance`.
