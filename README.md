@@ -12,7 +12,7 @@ I wanted to test a different question:
 So I built an agent-driven workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce decision-ready intelligence.
 
 <img src="Data-to-Intelligence/Data-to-Intelligence.png" alt="Autonomous Data-to-Intelligence Architecture" style="max-width:100%;height:auto;">
-<p align="center"><sub><b>Initial Run:</b> Human reviews and approves<br><b>2+ Runs:</b> No drift → log “no change” → auto-release &nbsp;|&nbsp; Drift detected → flag → human review</sub></p>
+<p align="center"><sub><b>Initial Run:</b> Human review and approve<br><b>2+ Runs:</b> No drift → log “no change” → auto-release &nbsp;|&nbsp; Drift detected → flag → human review</sub></p>
 
 
 
