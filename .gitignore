@@ -1,4 +1,3 @@
-
 # Ignore venv and .env in any folder or subfolder
 **/venv/
 **/.env
@@ -8,7 +7,6 @@
 **/__pycache__/
 # 1. Ignore the heavy virtual environment inside the pipeline folder
 venv/
-
 
 # 2. Ignore Python's temporary "cache" files (they make your GitHub messy)
 **/__pycache__/
@@ -21,7 +19,6 @@ Thumbs.db
 # 4. Ignore environment variables (passwords/API keys)
 .env
 .streamlit/secrets.toml
-
 chroma_data/
 Openclaw.html
 codes/
@@ -30,10 +27,8 @@ cells/
 cells_corrected/
 cells_third/
 
-# 5.  Ignore all excel data fiels
+# 5. Ignore all data Files
 *.csv
-*.CSV
-
 *.xls
 *.xlsx
 *.xlsm
@@ -45,13 +40,11 @@ cells_third/
 *copy*
 *Copy*
 
-# exlude all codes 
+# 6. exlude all codes 
 *.py
 *.ipynb
 
 expense_reports/
-
 Improve.md
-
 config.yaml
 
