@@ -26,7 +26,7 @@ Making agents reliable takes deliberate work—there is no shortcut around guidi
 **Let agents drive the workflow. Keep human judgment. Deliver trusted intelligence.**
 
 ### 2. Autonomous agents and orchestration
-<img src="Multi_agents.png" alt="Multi-agent system architecture" width="800">
+<img src="Multi_agents.png" alt="Multi-agent system architecture" width="800">  
 How distinct agents can carry out assigned responsibilities, coordinate through an orchestration layer, and return work for human review. 
 
 The emphasis is on more than agent execution:    
@@ -83,5 +83,6 @@ Connecting AI capabilities with information, analytical methods and practical ta
 - **Embeddings and NLP**: Sentence Transformers, Hugging Face Transformers
 - **Data and analytics**: pandas, NumPy, scikit-learn
 - **Machine learning**: PyTorch
-- **Information access**: APIs and function calling    
+- **Information access**: APIs and function calling
+  
 >The objective is not autonomy without limits. It is useful autonomy within a reliable human-defined operating model.**
