@@ -3,7 +3,7 @@ The unifying question is not simply how to make AI perform a task. It is:
 > How to make agents useful and reliable in real orgnizations ?
  
 
-## 1. Agentic Data-to-Intelligence Engine  
+### 1. Agentic Data-to-Intelligence Engine  
 
 I wanted to test a different question:
 
@@ -25,18 +25,18 @@ Making agents reliable takes deliberate work—there is no shortcut around guidi
 
 **Let agents drive the workflow. Keep human judgment. Deliver trusted intelligence.**
 
-## 2. Autonomous agents and orchestration
+### 2. Autonomous agents and orchestration
 <img src="Multi_agents.png" alt="Multi-agent system architecture" width="800">
+How distinct agents can carry out assigned responsibilities, coordinate through an orchestration layer, and return work for human review. 
 
-The architecture explores how distinct agents can carry out assigned responsibilities, coordinate through an orchestration layer, and return work for human review. The emphasis is on more than agent execution:
-- Defined responsibilities and operating boundaries.
-- Coordination across agents and task stages.
-- Human supervision and decision authority.
-- Clear handling of outputs that require review.
-
+The emphasis is on more than agent execution:    
+- Defined responsibilities and operating boundaries.    
+- Coordination across agents and task stages.    
+- Human supervision and decision authority.    
+- Clear handling of outputs that require review.  
 See [Governed Agentic System](https://xiaoyanpan.com/#governed-agentic-system) 
 
-## 3. Reliable Human–AI Operating System
+### 3. Reliable Human–AI Operating System
 
 The operating-system framework extends beyond individual prompts or agents. It organizes the conditions under which AI work should be performed:
 
@@ -52,7 +52,7 @@ The central principle is:
 
 See [Reliable Human–AI Operating System](https://xiaoyanpan.com/Reliable_Human_AI_Operating_System_Arch.html)
 
-## 4. Agentic RAG · Knowledge Retrieval and Evidence Evaluation
+### 4. Agentic RAG · Knowledge Retrieval and Evidence Evaluation
 
 An agent is only as useful as the knowledge it can access and the evidence it uses: how an agent can move beyond simple similarity search to retrieve information purposefully, prioritize relevant sources, and evaluate supporting evidence before generating a response.   
 The implementation brings together:
@@ -63,7 +63,7 @@ The implementation brings together:
 - **Local execution**: keeping the retrieval and generation workflow within a local AI environment.
 See [Agentic RAG](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline)
 
-## 5. Applied AI · From Language to Information
+### 5. Applied AI · From Language to Information
 Connecting AI capabilities with information, analytical methods and practical tasks—not simply using models in isolation.
 - **Language intelligence:** NLP-based sentiment analysis, text classification and speech processing using Transformers and Whisper.
 - **Analytical applications:** financial analysis combining machine learning, LSTM-based modelling and AI-assisted market information retrieval.
