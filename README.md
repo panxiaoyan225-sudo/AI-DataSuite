@@ -26,7 +26,7 @@ Making agents reliable takes deliberate work—there is no shortcut around guidi
 **Let agents drive the workflow. Keep human judgment. Deliver trusted intelligence.**
 
 ### 2. Autonomous agents and orchestration
-<img src="Multi_agents.png" alt="Multi-agent system architecture" width="800">
+<img src="Multi_agents.png" alt="Multi-agent system architecture" width="700">
 How distinct agents can carry out assigned responsibilities, coordinate through an orchestration layer, and return work for human review. 
 
 The emphasis is on more than agent execution:    
