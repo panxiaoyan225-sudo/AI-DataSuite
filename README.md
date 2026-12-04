@@ -14,7 +14,7 @@ So I built an agent-driven workflow that connects data ingestion, engineering, v
 [**Output**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Output.html) · [**Audit**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/audit_findings.md) — Agent-generated charts, tables, analytical narratives, validation checks, and audit report.  
 [**Report**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Report.html) — Agent-generated report. Exploratory, not a final financial report.
 
-## Why the agent does not rewrite the pipeline
+## Why the agent does not rewrite the pipeline every run 
 
 Asking an agent to run the pipeline and adjust its own code every time is not workable in production:
 
@@ -54,7 +54,7 @@ The question behind all of this work:
 <details>
 <summary><b>Autonomous agents and orchestration</b></summary>
 
-<img src="Multi_agents.png" alt="Multi-agent system architecture" width="700">
+<img src="Multi_agents.png" alt="Multi-agent system architecture" width="800">
 
 How distinct agents can carry out assigned responsibilities, coordinate through an orchestration layer, and return work for human review.
 
