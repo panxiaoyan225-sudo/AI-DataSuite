@@ -25,22 +25,16 @@ Making agents reliable takes deliberate work—there is no shortcut around guidi
 
 **Let agents drive the workflow. Keep human judgment. Deliver trusted intelligence.**
 
-
-
 ## 2. Autonomous agents and orchestration
+<img src="Multi_agents.png" alt="Multi-agent system architecture" width="800">
 
-<img src="Multi_agents.png" alt="Multi-agent system architecture" style="max-width:100%;height:auto;">
-
-The architecture explores how distinct agents can carry out assigned responsibilities, coordinate through an orchestration layer, and return work for human review.
-
-The emphasis is on more than agent execution:
-
+The architecture explores how distinct agents can carry out assigned responsibilities, coordinate through an orchestration layer, and return work for human review. The emphasis is on more than agent execution:
 - Defined responsibilities and operating boundaries.
 - Coordination across agents and task stages.
 - Human supervision and decision authority.
 - Clear handling of outputs that require review.
 
-See the [Governed Agentic System](https://xiaoyanpan.com/#governed-agentic-system) for the broader architecture.
+See [Governed Agentic System](https://xiaoyanpan.com/#governed-agentic-system) 
 
 ## 3. Reliable Human–AI Operating System
 
@@ -56,48 +50,38 @@ The central principle is:
 
 > AI can execute work. Only humans can own the consequences.
 
-[Explore the Reliable Human–AI Operating System](https://xiaoyanpan.com/Reliable_Human_AI_Operating_System_Arch.html)
+See [Reliable Human–AI Operating System](https://xiaoyanpan.com/Reliable_Human_AI_Operating_System_Arch.html)
 
-## 4. Knowledge retrieval and semantic intelligence
+## 4. Agentic RAG · Knowledge Retrieval and Evidence Evaluation
 
-The repository also contains the technical building blocks used by knowledge-oriented AI workflows:
+An agent is only as useful as the knowledge it can access and the evidence it uses: how an agent can move beyond simple similarity search to retrieve information purposefully, prioritize relevant sources, and evaluate supporting evidence before generating a response.   
+The implementation brings together:
+- **Retrieval planning**: identifying what information is needed.
+- **Source prioritization**: selecting relevant knowledge from available sources.
+- **Semantic retrieval**: finding information through embeddings and vector search.
+- **Evidence evaluation**: checking retrieved content before using it to formulate an answer.
+- **Local execution**: keeping the retrieval and generation workflow within a local AI environment.
+See [Agentic RAG](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline)
 
-| Capability | Implementation |
-|---|---|
-| Local embeddings | `Local_Embeddings.py` with `all-MiniLM-L6-v2` |
-| Vector similarity | NumPy-based cosine similarity |
-| Text segmentation | Recursive character-based chunking |
-| Persistent vector storage | ChromaDB |
-| Local RAG | LangChain with Ollama |
-| Semantic search | Embedding-based document retrieval |
+## 5. Applied AI · From Language to Information
+Connecting AI capabilities with information, analytical methods and practical tasks—not simply using models in isolation.
+- **Language intelligence:** NLP-based sentiment analysis, text classification and speech processing using Transformers and Whisper.
+- **Analytical applications:** financial analysis combining machine learning, LSTM-based modelling and AI-assisted market information retrieval.
+- **Tool-enabled information retrieval:** applications that use external data sources and function calling to retrieve and compare information, including flight search.
 
-These components support local semantic search and retrieval-augmented generation. They are related to, but distinct from, the more focused  **Custom Agentic_RAG_Pipeline** which demonstrates retrieval planning, source prioritization, and evidence evaluation in one end-to-end workflow: [Custom Agentic RAG ](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline) .
+### How the Work Connects
+- [Data-to-Intelligence Engine](https://github.com/panxiaoyan225-sudo/AI-DataSuite): how agents coordinate and turn source data into intelligence.
+- [Agentic RAG](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline): how agents retrieve, prioritize and evaluate knowledge.
+- [Reliable Human–AI Operating System](https://xiaoyanpan.com/Reliable_Human_AI_Operating_System_Arch.html): how responsibilities, knowledge boundaries, testing and human authority govern AI execution.
+- [Data-Driven Foresight](https://github.com/panxiaoyan225-sudo/Data-Driven-Foresight): how longitudinal data and statistical modelling support forward-looking intelligence.
+- [Data Pipelines](https://github.com/panxiaoyan225-sudo/Data-Pipelines): how data is ingested, transformed, validated and prepared for reliable analysis.
 
-## 5. Additional applied AI modules
-
-Smaller applications that explore other ways AI can support information work:
-
-- **NLP and text analysis:** sentiment analysis and text classification using Hugging Face Transformers.
-- **Financial applications:** a Streamlit stock-analysis application using LSTM, and a Gemini function-calling agent that retrieves market information through `yfinance`.
-- **Speech processing:** speech-to-text transcription using Whisper and text-to-speech using gTTS.
-- **Travel search:** a flight-search application that compares retrieved flight options.
-
-These are supporting experiments and applications within the broader AI/data work; they are not presented as one integrated production platform.
-
-## Technical components
-
-- **Languages:** Python, HTML/CSS
-- **Local model and retrieval tools:** Ollama, LangChain, ChromaDB
-- **Embeddings and NLP:** Sentence Transformers, Hugging Face Transformers
-- **Data and modelling:** NumPy, pandas, scikit-learn, PyTorch, yfinance
-
-## How this repository fits the broader direction
-
-The operating layer of an intelligence system: **how agents are organized, what knowledge they can access, how analytical results are produced and communicated, how their work is evaluated, and where human authority remains**.
-
-- [Agentic RAG Pipeline](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline): how an agent retrieves and evaluates knowledge.
-- [Reliable Human–AI Operating System](https://xiaoyanpan.com/Reliable_Human_AI_Operating_System_Arch.html): How make agents useful and reliable. 
-- [Data-Driven Foresight](https://github.com/panxiaoyan225-sudo/Data-Driven-Foresight): how longitudinal data becomes forward-looking analytical intelligence.
-- [Data Pipelines](https://github.com/panxiaoyan225-sudo/Data-Pipelines): how data workflows are ingested, validated, and automated.
-
-**The objective is not autonomy without limits. It is useful autonomy within a reliable human-defined operating model.**
+### Technical Foundations  
+- **Development**: Python
+- **Local AI**: Ollama
+- **Agent and retrieval frameworks**: LangChain, ChromaDB
+- **Embeddings and NLP**: Sentence Transformers, Hugging Face Transformers
+- **Data and analytics**: pandas, NumPy, scikit-learn
+- **Machine learning**: PyTorch
+- **Information access**: APIs and function calling    
+>The objective is not autonomy without limits. It is useful autonomy within a reliable human-defined operating model.**
