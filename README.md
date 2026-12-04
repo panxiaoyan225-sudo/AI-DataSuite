@@ -11,7 +11,7 @@ So I built an agent-driven workflow that connects data ingestion, engineering, v
 <img src="Data-to-Intelligence/Data-to-Intelligence.png" alt="Agentic Data-to-Intelligence Architecture" style="max-width:100%;height:auto;">
 <p align="center"><sub><b>Initial run:</b> a person reviews and approves<br><b>2+ runs:</b> No drift → log “no change” → auto-release &nbsp;|&nbsp; Drift detected → flag → human review</sub></p>
 
-[**Run log:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Output.html) Every step of the run, from cleaning and reconciliation to validation, what the pipeline refused to calculate and why.    
+[**Run log:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Output.html) Every step of the run, from data cleaning and reconciliation to validation, including what the pipeline refused to calculate and why.    
 [**Audit findings:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/audit_findings.md) What was checked, what was fixed, what was blocked, and why.  
 [**Report:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Report.html) Agent-generated report. Exploratory, not a final financial report.
 
