@@ -30,7 +30,6 @@ cells/
 cells_corrected/
 cells_third/
 
-
 # 5.  Ignore all excel data fiels
 *.csv
 *.CSV
@@ -46,24 +45,13 @@ cells_third/
 *copy*
 *Copy*
 
-# exlude all python working fiels 
+# exlude all codes 
 *.py
 *.ipynb
 
-guide.md
-
-
-Compute-Then-Communicate_env.ipynb
-
-# Exclude expense result/report folders everywhere in the repo
-
 expense_reports/
-#expense_results/
 
 Improve.md
 
 config.yaml
-Data-to-Intelligence_walkthrough.html
-Executive_Expense_Report_2026-11-26.html
-#Report.html
-Compute-Then-Communicate_Expense_Corrected.html  
+
