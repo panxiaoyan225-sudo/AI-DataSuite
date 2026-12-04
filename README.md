@@ -26,8 +26,8 @@ Making agents reliable takes deliberate work—there is no shortcut around guidi
 **Let agents drive the workflow. Keep human judgment. Deliver trusted intelligence.**
 
 ### 2. Autonomous agents and orchestration
-<img src="Multi_agents.png" alt="Multi-agent system architecture" width="800">  
-How distinct agents can carry out assigned responsibilities, coordinate through an orchestration layer, and return work for human review. 
+<img src="Multi_agents.png" alt="Multi-agent system architecture" width="700">  
+How distinct agents can carry out assigned responsibilities, coordinate through an orchestration layer, and return work for human review.  
 
 The emphasis is on more than agent execution:    
 - Defined responsibilities and operating boundaries.    
@@ -38,8 +38,7 @@ See [Governed Agentic System](https://xiaoyanpan.com/#governed-agentic-system)
 
 ### 3. Reliable Human–AI Operating System
 
-The operating-system framework extends beyond individual prompts or agents. It organizes the conditions under which AI work should be performed:
-
+The operating-system framework extends beyond individual prompts or agents. It organizes the conditions under which AI work should be performed:  
 - **Mandate:** what the agent is authorized to do.
 - **Knowledge:** what information and evidence it may use.
 - **Method:** how the task should be approached.
