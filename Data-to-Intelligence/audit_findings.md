@@ -105,6 +105,3 @@ No blocking validation errors detected.
 - **YTD Budget — WITHHELD:** YTD Budget calculation was intentionally NOT performed because the reporting basis for Approved Budget was not established. Budget Variance and Budget Utilization % are NOT calculated to prevent false precision.
 - **Monthly Trend — BLOCKED:** Monthly trend chart was intentionally SKIPPED because no common reporting period exists across all Cost Centre + Expense Category combinations. Async/mixed-date totals would produce misleading MoM trends.
 - **Expense Category Breakdown — EXCLUDED:** Expense Category aggregation, charts, and insights are intentionally EXCLUDED because source labels are unstandardized (e.g., Consulting / Consultants / Professional services are not consolidated). Only Overall Spend, Business Unit, Funding Type, and Cost Centre dimensions are reported.
-
-
-These guardrails protect decision-makers from false precision by explicitly detailing what was intentionally withheld or blocked.
