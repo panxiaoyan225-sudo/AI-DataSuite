@@ -11,7 +11,6 @@ So I built an agent-driven workflow that connects data ingestion, engineering, v
 **Then I put it into operation:** scheduled, audited, drift-monitored, and release-gated.
 
 <img src="Data-to-Intelligence/Data-to-Intelligence.svg" alt="Agentic Data-to-Intelligence Architecture" style="max-width:100%;height:auto;">
-
 <p align="center"><sub><b>Initial run:</b> human review and approve<br><b>2+ runs:</b> No drift → log “no change” → auto-release &nbsp;|&nbsp; Drift detected → flag → human review</sub></p>
 
 [**Run log:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Output.html) Every step of the run, from data cleaning and reconciliation to validation, including what the pipeline refused to calculate and why.    
