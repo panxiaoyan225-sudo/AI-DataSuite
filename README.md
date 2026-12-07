@@ -24,7 +24,7 @@ It blocks unsupported calculations, records limitations, and explains why.<br>
 |---|---|---|---|
 |Repeated token and<br>execution costs. |Changing code.<br>Inconsistent results. |Broken logic.<br>Corrupted outputs. |Silent changes.<br>Weakened validation.|
 
-**Instead of rewriting its logic every run, the agent follows a excute-monitor–evaluate–release workflow, with human review when needed:**:
+**Instead of rewriting its logic every run, the agent follows a excute-monitor–evaluate–release workflow, with human review when needed:**
 
 
 ```mermaid
