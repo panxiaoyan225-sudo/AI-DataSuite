@@ -6,7 +6,12 @@ I wanted to test a different question:
 
 > Can agents carry an entire workflow without human handoffs between tools?
 
-So I built an agent-driven workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce decision-ready intelligence. Then I put it into operation: scheduled, audited, drift-monitored, and release-gated.
+So I built an agent-driven workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce decision-ready intelligence.
+<br>
+**Then I put it into operation:** scheduled, audited, drift-monitored, and release-gated.
+
+
+
 
 <img src="Data-to-Intelligence/Data-to-Intelligence.png" alt="Agentic Data-to-Intelligence Architecture" style="max-width:100%;height:auto;">
 <p align="center"><sub><b>Initial run:</b> human review and approve<br><b>2+ runs:</b> No drift → log “no change” → auto-release &nbsp;|&nbsp; Drift detected → flag → human review</sub></p>
@@ -18,39 +23,48 @@ So I built an agent-driven workflow that connects data ingestion, engineering, v
 It blocks unsupported calculations, records limitations, and explains why.<br>
 **Knowing when not to calculate is part of reliable intelligence.**
 
-### Why the agent does not rewrite the pipeline every run
+<h3>Why the agent does not rewrite the pipeline every run</h3>
 
-| **Cost** | **Consistency** | **Risk** | **Control** |
-|---|---|---|---|
-|Repeated token and<br>execution costs. |Changing code.<br>Inconsistent results. |Broken logic.<br>Corrupted outputs. |Silent changes.<br>Weakened validation.|
+<table width="100%" border="0" cellspacing="0" cellpadding="12">
+  <tr>
+    <td width="25%" valign="top" align="left">
+      <b>Cost</b><br>
+      <sub>Repeated token and execution costs.</sub>
+    </td>
+    <td width="25%" valign="top" align="left">
+      <b>Consistency</b><br>
+      <sub>Changing code. Inconsistent results.</sub>
+    </td>
+    <td width="25%" valign="top" align="left">
+      <b>Risk</b><br>
+      <sub>Broken logic. Corrupted outputs.</sub>
+    </td>
+    <td width="25%" valign="top" align="left">
+      <b>Control</b><br>
+      <sub>Silent changes. Weakened validation.</sub>
+    </td>
+  </tr>
+</table>
 
-**Instead of rewriting, the agent follows an excute-monitor–evaluate–release workflow, with human review when needed:**
-
+**Instead of rewriting, the agent follows an execute–audit–monitor–evaluate–release workflow, with human review when needed:**
 
 ```mermaid
-
 flowchart LR
     EXE["Pipeline Execution"] --> AUD["Audit"] --> GATE{"Drift Gate"}
-    GATE -->|"A · Normal"| REL["Release"]
-    GATE -->|"B · Material"| HLD["Hold"]
-    GATE -->|"C · Critical"| BLK["Block"]
+    GATE -->|"A - Normal"| REL["Release"]
+    GATE -->|"B - Material"| HLD["Hold"]
+    GATE -->|"C - Critical"| BLK["Block"]
     REL --> CLN["Cleanup"]
     HLD --> CLN
     BLK --> CLN
 
-    classDef process fill:#eaf0f8,stroke:#8298b5,color:#20344f
-    classDef gate fill:#f5f1e8,stroke:#b8a77e,color:#493e28
-    classDef release fill:#e8f2eb,stroke:#80a58a,color:#244c32
-    classDef hold fill:#f7f0e5,stroke:#c3a36d,color:#62491f
-    classDef block fill:#f5eaea,stroke:#bd8585,color:#642d2d
+    classDef base fill:#f8fafc,stroke:#64748b,stroke-width:1px,color:#0f172a
+    classDef gate fill:#f1f5f9,stroke:#334155,stroke-width:1.5px,color:#0f172a
+    classDef alert fill:#ffffff,stroke:#991b1b,stroke-width:1.5px,color:#7f1d1d
 
-    class EXE,AUD,CLN process
-    class GATE gate
-    class REL release
-    class HLD hold
-    class BLK block
-
-
+    class EXE,AUD,REL,CLN base
+    class GATE,HLD gate
+    class BLK alert
 ```
 
 People review only what the gate holds, and every release is logged, either approved or “no change since last approval.”
