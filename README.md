@@ -6,16 +6,16 @@ I wanted to test a different question:
 
 > Can agents carry an entire workflow without human handoffs between tools?
 
-So I built an agent-driven workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce decision-ready intelligence. Then I put it into operation: scheduled, audited, drift-monitored, and release-gated.
+So I built an agent-driven workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce decision-ready intelligence.<br>Then I put it into operation: scheduled, audited, drift-monitored, and release-gated.
 
 <img src="Data-to-Intelligence/Data-to-Intelligence.png" alt="Agentic Data-to-Intelligence Architecture" style="max-width:100%;height:auto;">
-<p align="center"><sub><b>Initial run:</b> a person reviews and approves<br><b>2+ runs:</b> No drift → log “no change” → auto-release &nbsp;|&nbsp; Drift detected → flag → human review</sub></p>
+<p align="center"><sub><b>Initial run:</b> human review and approve<br><b>2+ runs:</b> No drift → log “no change” → auto-release &nbsp;|&nbsp; Drift detected → flag → human review</sub></p>
 
 [**Run log:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Output.html) Every step of the run, from data cleaning and reconciliation to validation, including what the pipeline refused to calculate and why.    
 [**Audit findings:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/audit_findings.md) What was checked, what was fixed, what was blocked, and why.
 
 **When the pipeline says no**<br>
-It does not force calculations when the underlying data cannot support them. It withholds unsupported analysis, records the limitations, and explains why.<br>
+It blocks unsupported calculations, records limitations, and explains why.<br>
 **Knowing when not to calculate is part of reliable intelligence.**
 
 ## Why the agent does not rewrite the pipeline every run
@@ -31,7 +31,7 @@ Instead of rewriting its own logic on every run, the agent operates a monitored 
 
 flowchart LR
     C["Pipeline Execution"] --> A["Audit"] --> G{"Drift gate"}
-    G -->|"A · Refresh"| R["Release"]
+    G -->|"A · Normal"| R["Release"]
     G -->|"B · Material"| H["Hold"]
     G -->|"C · Critical"| B["Block"]
     R --> K["Cleanup"]
