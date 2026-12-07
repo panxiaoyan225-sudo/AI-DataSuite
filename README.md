@@ -12,7 +12,8 @@ So I built an agent-driven workflow that connects data ingestion, engineering, v
 
 <p align="center">
   <img src="Data-to-Intelligence/Data-to-Intelligence.svg" alt="Agentic Data-to-Intelligence Architecture" style="max-width:100%;height:auto;"><br>
-  <sub><b>Initial run:</b> human review and approve &nbsp;&nbsp;|&nbsp;&nbsp; <b>2+ runs:</b> drift-monitored and release-gated</sub>
+  <sub><b>Initial run:</b> human review and approve &nbsp;&nbsp;|&nbsp;&nbsp; <b>2+ runs:</b> drift-monitored → release (human review if needed) </sub>
+
 </p>
 
 
@@ -46,12 +47,12 @@ It blocks unsupported calculations, records limitations, and explains why.<br>
   </tr>
 </table>
 
-**Instead of rewriting, the agent follows an execute–audit–monitor–evaluate–release workflow, with human review when needed:**
+Instead of rewriting, the agent follows an **execute–audit–monitor–evaluate–release** workflow, with human review when needed:
 
 <img src="Data-to-Intelligence/Operation_Flow.svg" alt="Execute–Audit–Drift Gate Workflow" style="max-width:100%;height:auto;">
 
 
-People review only what the gate holds, and every release is logged, either approved or “no change since last approval.”
+Human review only what the gate holds, and every release is logged: either released with no material change, or approved by human.
 
 ## Building this changed how I see the future of work
 
@@ -152,6 +153,5 @@ Connecting AI capabilities with information, analytical methods and practical ta
 </details>
 
 The objective is not autonomy without limits. It is useful autonomy within a reliable human-defined operating model.
-  await mermaid.run();
-</script>
+
 
