@@ -6,7 +6,7 @@ I wanted to test a different question:
 
 > Can agents carry an entire workflow without human handoffs between tools?
 
-So I built an agent-driven workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce decision-ready intelligence.<br>Then I put it into operation: scheduled, audited, drift-monitored, and release-gated.
+So I built an agent-driven workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce decision-ready intelligence. Then I put it into operation: scheduled, audited, drift-monitored, and release-gated.
 
 <img src="Data-to-Intelligence/Data-to-Intelligence.png" alt="Agentic Data-to-Intelligence Architecture" style="max-width:100%;height:auto;">
 <p align="center"><sub><b>Initial run:</b> human review and approve<br><b>2+ runs:</b> No drift → log “no change” → auto-release &nbsp;|&nbsp; Drift detected → flag → human review</sub></p>
@@ -26,6 +26,24 @@ It blocks unsupported calculations, records limitations, and explains why.<br>
 
 ### Instead of rewriting its own logic on every run, the agent operates a monitored workflow instead:
 
+
+
+<script type="module">
+  import mermaid from
+    'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+  mermaid.initialize({ startOnLoad: false });
+
+  document.querySelectorAll('pre code.language-mermaid')
+    .forEach((code) => {
+      const diagram = document.createElement('div');
+      diagram.className = 'mermaid';
+      diagram.textContent = code.textContent;
+      code.parentElement.replaceWith(diagram);
+    });
+
+  await mermaid.run();
+</script>
 
 ```mermaid
 
