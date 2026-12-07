@@ -22,19 +22,19 @@ It does not force calculations when the underlying data cannot support them. It 
 
 | **Cost** | **Consistency** | **Risk** | **Control** |
 |---|---|---|---|
-|Repeated token and execution costs. |Changing code. Inconsistent results. |Broken logic. Corrupted outputs. |Silent changes. Weakened validation.|
+|Repeated token and<br>execution costs. |Changing code.<br>Inconsistent results. |Broken logic.<br>Corrupted outputs. |Silent changes.<br>Weakened validation.|
 
-Instead of rewriting its own logic on every run, the agent operates a fixed workflow instead:
+Instead of rewriting its own logic on every run, the agent operates a monitored workflow instead:
 
 
 ```mermaid
 
 flowchart LR
-    C["1 · Compute"] --> A["2 · Audit"] --> G{"3 · Drift gate"}
+    C["Pipeline Execution"] --> A["Audit"] --> G{"Drift gate"}
     G -->|"A · Refresh"| R["Release"]
     G -->|"B · Material"| H["Hold"]
     G -->|"C · Critical"| B["Block"]
-    R --> K["4 · Cleanup"]
+    R --> K["Cleanup"]
     H --> K
     B --> K
 
