@@ -13,6 +13,7 @@ So I built an agent-driven workflow that connects data ingestion, engineering, v
 <p align="center">
   <img src="Data-to-Intelligence/Data-to-Intelligence.svg" alt="Agentic Data-to-Intelligence Architecture" style="max-width:100%;height:auto;"><br>
   <sub><b>Initial run:</b> human review and approve &nbsp;&nbsp;|&nbsp;&nbsp; <b>2+ runs:</b> drift-monitored and release-gated</sub>
+
 </p>
 
 
@@ -152,6 +153,5 @@ Connecting AI capabilities with information, analytical methods and practical ta
 </details>
 
 The objective is not autonomy without limits. It is useful autonomy within a reliable human-defined operating model.
-  await mermaid.run();
-</script>
+
 
