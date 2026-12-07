@@ -52,7 +52,7 @@ Instead of rewriting, the agent follows an **execute–audit–monitor–evaluat
 <img src="Data-to-Intelligence/Operation_Flow.svg" alt="Execute–Audit–Drift Gate Workflow" style="max-width:100%;height:auto;">
 
 
-Human review only what the gate holds, and every release is logged, whether released with no material change or approved by human.
+Human review only what the gate holds, and every release is logged: either released with no material change, or approved by human.
 
 ## Building this changed how I see the future of work
 
