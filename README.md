@@ -19,9 +19,9 @@ So I built an agent-driven workflow that connects data ingestion, engineering, v
 [**Run log:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Output.html) Every step of the run, from data cleaning and reconciliation to validation, including what the pipeline refused to calculate and why.    
 [**Audit findings:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/audit_findings.md) What was checked, what was fixed, what was blocked, and why.
 
-**When the pipeline says no**<br>
+<b>*When the pipeline says no*</b> <br>
 It blocks unsupported calculations, records limitations, and explains why.<br>
-**Knowing when not to calculate is part of reliable intelligence.**
+<b>*Knowing when not to calculate is part of reliable intelligence.*</b>
 
 <h3>Why the agent does not rewrite the pipeline every run</h3>
 
