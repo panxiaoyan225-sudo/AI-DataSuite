@@ -2,7 +2,7 @@
 
 *Repeatable • Reusable • Auditable*
 
-I wanted to test a different question:
+I wanted to test a different question:  
 
 > Can agents carry an entire workflow without human handoffs between tools?
 
