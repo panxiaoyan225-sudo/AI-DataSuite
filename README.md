@@ -168,3 +168,17 @@ Connecting AI capabilities with information, analytical methods and practical ta
 </details>
 
 The objective is not autonomy without limits. It is useful autonomy within a reliable human-defined operating model.
+
+<script type="module">
+  import mermaid from 'https://jsdelivr.net';
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+  document.querySelectorAll('code.language-mermaid').forEach((el) => {
+    const pre = el.parentElement;
+    const div = document.createElement('div');
+    div.className = 'mermaid';
+    div.textContent = el.textContent;
+    pre.replaceWith(div);
+  });
+  await mermaid.run();
+</script>
+
