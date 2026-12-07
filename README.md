@@ -24,19 +24,19 @@ It blocks unsupported calculations, records limitations, and explains why.<br>
 |---|---|---|---|
 |Repeated token and<br>execution costs. |Changing code.<br>Inconsistent results. |Broken logic.<br>Corrupted outputs. |Silent changes.<br>Weakened validation.|
 
-**Instead of rewriting its logic every run, the agent follows a excute-monitor–evaluate–release workflow, with human review when needed:**
+**Instead of rewriting, the agent follows an excute-monitor–evaluate–release workflow, with human review when needed:**
 
 
 ```mermaid
 
 flowchart LR
-    C["Pipeline Execution"] --> A["Audit"] --> G{"Drift gate"}
-    G -->|"A · Normal"| R["Release"]
-    G -->|"B · Material"| H["Hold"]
-    G -->|"C · Critical"| B["Block"]
-    R --> K["Cleanup"]
-    H --> K
-    B --> K
+    EXE["Pipeline Execution"] --> AUD["Audit"] --> GATE{"Drift Gate"}
+    GATE -->|"A · Normal"| REL["Release"]
+    GATE -->|"B · Material"| HLD["Hold"]
+    GATE -->|"C · Critical"| BLK["Block"]
+    REL --> CLN["Cleanup"]
+    HLD --> CLN
+    BLK --> CLN
 
     classDef process fill:#eaf0f8,stroke:#8298b5,color:#20344f
     classDef gate fill:#f5f1e8,stroke:#b8a77e,color:#493e28
@@ -44,11 +44,12 @@ flowchart LR
     classDef hold fill:#f7f0e5,stroke:#c3a36d,color:#62491f
     classDef block fill:#f5eaea,stroke:#bd8585,color:#642d2d
 
-    class C,A,K process
-    class G gate
-    class R release
-    class H hold
-    class B block
+    class EXE,AUD,CLN process
+    class GATE gate
+    class REL release
+    class HLD hold
+    class BLK block
+
 
 ```
 
