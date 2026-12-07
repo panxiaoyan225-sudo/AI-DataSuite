@@ -18,13 +18,13 @@ So I built an agent-driven workflow that connects data ingestion, engineering, v
 It blocks unsupported calculations, records limitations, and explains why.<br>
 **Knowing when not to calculate is part of reliable intelligence.**
 
-## Why the agent does not rewrite the pipeline every run
+### Why the agent does not rewrite the pipeline every run
 
 | **Cost** | **Consistency** | **Risk** | **Control** |
 |---|---|---|---|
 |Repeated token and<br>execution costs. |Changing code.<br>Inconsistent results. |Broken logic.<br>Corrupted outputs. |Silent changes.<br>Weakened validation.|
 
-Instead of rewriting its own logic on every run, the agent operates a monitored workflow instead:
+### Instead of rewriting its own logic on every run, the agent operates a monitored workflow instead:
 
 
 ```mermaid
