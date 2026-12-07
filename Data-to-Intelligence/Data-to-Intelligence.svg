@@ -1,12 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 215" width="1450" height="215">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 145" width="1450" height="145">
   <defs>
     <style>
       .card { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.5px; rx: 6px; ry: 6px; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.02)); }
       .card-accent { fill: #0284c7; rx: 6px; ry: 6px; }
-      .step-badge { fill: #e0f2fe; stroke: #bae6fd; stroke-width: 1px; rx: 3px; ry: 3px; }
-      .step-num { font-family: Inter, system-ui, sans-serif; font-size: 10.5px; font-weight: 700; fill: #0284c7; }
-      .title { font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .desc { font-family: Inter, system-ui, sans-serif; font-size: 11px; fill: #64748b; line-height: 1.35; }
+      .title { font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
       .arrow { stroke: #0284c7; stroke-width: 2px; fill: none; marker-end: url(#arrowhead); }
       .loop-arrow { stroke: #0284c7; stroke-width: 2px; fill: none; marker-end: url(#arrowhead); }
       .badge { fill: #f0f9ff; stroke: #bae6fd; stroke-width: 1px; rx: 12px; ry: 12px; }
@@ -24,118 +21,93 @@
   <!-- Background -->
   <rect width="100%" height="100%" fill="#ffffff" rx="10"/>
 
-  <!-- Compact Cards (width: 145, height: 105) -->
+  <!-- Compact Cards (width: 145, height: 70) -->
   
   <!-- 1. Data Sources -->
-  <g transform="translate(35, 20)">
-    <rect width="145" height="105" class="card"/>
+  <g transform="translate(35, 15)">
+    <rect width="145" height="70" class="card"/>
     <rect width="145" height="3.5" class="card-accent"/>
-    <rect x="12" y="14" width="26" height="18" class="step-badge"/>
-    <text x="25" y="23" class="step-num" text-anchor="middle" dominant-baseline="central">01</text>
-    <text x="48" y="26" class="title">Data Sources</text>
-    <text x="14" y="55" class="desc">Systems and datasets</text>
+    <text x="72.5" y="37" class="title">Data Sources</text>
   </g>
 
   <!-- Arrow 1->2 -->
-  <path d="M 190 72 L 215 72" class="arrow"/>
+  <path d="M 190 50 L 215 50" class="arrow"/>
 
   <!-- 2. Data Engineering -->
-  <g transform="translate(225, 20)">
-    <rect width="145" height="105" class="card"/>
+  <g transform="translate(225, 15)">
+    <rect width="145" height="70" class="card"/>
     <rect width="145" height="3.5" class="card-accent"/>
-    <rect x="12" y="14" width="26" height="18" class="step-badge"/>
-    <text x="25" y="23" class="step-num" text-anchor="middle" dominant-baseline="central">02</text>
-    <text x="48" y="26" class="title">Data Engineering</text>
-    <text x="14" y="54" class="desc">Ingest · clean ·</text>
-    <text x="14" y="70" class="desc">transform · validate</text>
+    <text x="72.5" y="37" class="title">Data Engineering</text>
   </g>
 
   <!-- Arrow 2->3 -->
-  <path d="M 380 72 L 405 72" class="arrow"/>
+  <path d="M 380 50 L 405 50" class="arrow"/>
 
   <!-- 3. Trusted Data -->
-  <g transform="translate(415, 20)">
-    <rect width="145" height="105" class="card"/>
+  <g transform="translate(415, 15)">
+    <rect width="145" height="70" class="card"/>
     <rect width="145" height="3.5" class="card-accent"/>
-    <rect x="12" y="14" width="26" height="18" class="step-badge"/>
-    <text x="25" y="23" class="step-num" text-anchor="middle" dominant-baseline="central">03</text>
-    <text x="48" y="26" class="title">Trusted Data</text>
-    <text x="14" y="54" class="desc">Consistent · validated ·</text>
-    <text x="14" y="70" class="desc">reusable</text>
+    <text x="72.5" y="37" class="title">Trusted Data</text>
   </g>
 
   <!-- Arrow 3->4 -->
-  <path d="M 570 72 L 595 72" class="arrow"/>
+  <path d="M 570 50 L 595 50" class="arrow"/>
 
   <!-- 4. Computation -->
-  <g transform="translate(605, 20)">
-    <rect width="145" height="105" class="card"/>
+  <g transform="translate(605, 15)">
+    <rect width="145" height="70" class="card"/>
     <rect width="145" height="3.5" class="card-accent"/>
-    <rect x="12" y="14" width="26" height="18" class="step-badge"/>
-    <text x="25" y="23" class="step-num" text-anchor="middle" dominant-baseline="central">04</text>
-    <text x="48" y="26" class="title">Computation</text>
-    <text x="14" y="54" class="desc">Statistics · trends ·</text>
-    <text x="14" y="70" class="desc">forecasts</text>
+    <text x="72.5" y="37" class="title">Computation</text>
   </g>
 
   <!-- Arrow 4->5 -->
-  <path d="M 760 72 L 785 72" class="arrow"/>
+  <path d="M 760 50 L 785 50" class="arrow"/>
 
   <!-- 5. LLM Narrative -->
-  <g transform="translate(795, 20)">
-    <rect width="145" height="105" class="card"/>
+  <g transform="translate(795, 15)">
+    <rect width="145" height="70" class="card"/>
     <rect width="145" height="3.5" class="card-accent"/>
-    <rect x="12" y="14" width="26" height="18" class="step-badge"/>
-    <text x="25" y="23" class="step-num" text-anchor="middle" dominant-baseline="central">05</text>
-    <text x="48" y="26" class="title">LLM Narrative</text>
-    <text x="14" y="54" class="desc">Grounded in computed</text>
-    <text x="14" y="70" class="desc">results</text>
+    <text x="72.5" y="37" class="title">LLM Narrative</text>
   </g>
 
   <!-- Arrow 5->6 -->
-  <path d="M 950 72 L 975 72" class="arrow"/>
+  <path d="M 950 50 L 975 50" class="arrow"/>
 
   <!-- 6. Report -->
-  <g transform="translate(985, 20)">
-    <rect width="145" height="105" class="card"/>
+  <g transform="translate(985, 15)">
+    <rect width="145" height="70" class="card"/>
     <rect width="145" height="3.5" class="card-accent"/>
-    <rect x="12" y="14" width="26" height="18" class="step-badge"/>
-    <text x="25" y="23" class="step-num" text-anchor="middle" dominant-baseline="central">06</text>
-    <text x="48" y="26" class="title">Report</text>
-    <text x="14" y="54" class="desc">Charts · tables ·</text>
-    <text x="14" y="70" class="desc">narrative</text>
+    <text x="72.5" y="37" class="title">Report</text>
   </g>
 
   <!-- Drift check arrow between 6 and 7 -->
-  <g transform="translate(1140, 72)">
+  <g transform="translate(1140, 50)">
     <text x="30" y="-12" class="drift-text">Drift check</text>
     <path d="M 0 0 L 65 0" class="arrow" marker-end="url(#arrowhead)" marker-start="url(#diamond-marker)"/>
   </g>
 
   <!-- 7. Decision-Ready Intelligence -->
-  <g transform="translate(1215, 20)">
-    <rect width="145" height="105" class="card"/>
+  <g transform="translate(1215, 15)">
+    <rect width="145" height="70" class="card"/>
     <rect width="145" height="3.5" class="card-accent"/>
-    <rect x="12" y="14" width="26" height="18" class="step-badge"/>
-    <text x="25" y="23" class="step-num" text-anchor="middle" dominant-baseline="central">07</text>
-    <text x="14" y="52" class="title">Decision-Ready</text>
-    <text x="14" y="70" class="title">Intelligence</text>
+    <text x="72.5" y="31" class="title">Decision-Ready</text>
+    <text x="72.5" y="47" class="title">Intelligence</text>
   </g>
 
   <!-- Bottom Return Loop & Badges -->
-  <!-- Loop drops from Report bottom (1055, 125) down to y=165, left to x=107, up to Data Sources (107, 125) -->
-  <path d="M 1055 125 L 1055 165 L 107 165 L 107 125" class="loop-arrow"/>
+  <!-- Loop drops from Report bottom (1055, 85) down to y=115, left to x=107, up to Data Sources (107, 85) -->
+  <path d="M 1055 85 L 1055 115 L 107 115 L 107 85" class="loop-arrow"/>
   
   <!-- Human Review Badge (Centered on feedback loop) -->
-  <g transform="translate(515, 151)">
-    <rect width="140" height="28" class="badge" rx="14" ry="14"/>
-    <text x="70" y="14" class="badge-text">← Human review</text>
+  <g transform="translate(515, 101)">
+    <rect width="140" height="26" class="badge" rx="13" ry="13"/>
+    <text x="70" y="13" class="badge-text">← Human review</text>
   </g>
 
   <!-- Continuous Monitoring Badge (Placed underneath 07 card) -->
-  <g transform="translate(1205, 133)">
-    <rect width="165" height="28" class="badge" rx="14" ry="14"/>
-    <text x="82.5" y="14" class="badge-text">🛡️ Continuous Monitoring</text>
+  <g transform="translate(1205, 92)">
+    <rect width="165" height="26" class="badge" rx="13" ry="13"/>
+    <text x="82.5" y="13" class="badge-text">🛡️ Continuous Monitoring</text>
   </g>
 
 </svg>

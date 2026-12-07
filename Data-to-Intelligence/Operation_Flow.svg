@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 250" width="950" height="250">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 175" width="950" height="175">
   <defs>
     <style>
       .node-base { fill: #f8fafc; stroke: #64748b; stroke-width: 1px; rx: 6px; ry: 6px; }
       .node-gate { fill: #f1f5f9; stroke: #334155; stroke-width: 1.5px; }
       .node-alert { fill: #ffffff; stroke: #991b1b; stroke-width: 1.5px; rx: 6px; ry: 6px; }
-      .text-title { font-family: Inter, system-ui, sans-serif; font-size: 13.5px; font-weight: 600; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
-      .text-edge { font-family: Inter, system-ui, sans-serif; font-size: 10.5px; fill: #334155; text-anchor: middle; }
+      .text-title { font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .text-edge { font-family: Inter, system-ui, sans-serif; font-size: 10px; fill: #334155; text-anchor: middle; }
       .edge { stroke: #64748b; stroke-width: 1.5px; fill: none; marker-end: url(#arrow); }
     </style>
     <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -16,65 +16,65 @@
   <rect width="100%" height="100%" fill="#ffffff" rx="8"/>
 
   <!-- Edges -->
-  <path d="M 140 120 L 220 120" class="edge"/>
-  <path d="M 320 120 L 400 120" class="edge"/>
+  <path d="M 140 85 L 220 85" class="edge"/>
+  <path d="M 320 85 L 400 85" class="edge"/>
   
   <!-- Gate to Branches -->
-  <path d="M 510 105 C 560 65, 580 50, 630 50" class="edge"/>
-  <path d="M 535 120 L 630 120" class="edge"/>
-  <path d="M 510 135 C 560 175, 580 190, 630 190" class="edge"/>
+  <path d="M 510 70 C 560 40, 580 30, 630 30" class="edge"/>
+  <path d="M 535 85 L 630 85" class="edge"/>
+  <path d="M 510 100 C 560 130, 580 140, 630 140" class="edge"/>
 
   <!-- Edge Labels -->
-  <text x="570" y="40" class="text-edge">A - Normal</text>
-  <text x="570" y="110" class="text-edge">B - Material</text>
-  <text x="570" y="205" class="text-edge">C - Critical</text>
+  <text x="570" y="22" class="text-edge">A - Normal</text>
+  <text x="570" y="75" class="text-edge">B - Material</text>
+  <text x="570" y="148" class="text-edge">C - Critical</text>
 
   <!-- Branches to Cleanup -->
-  <path d="M 730 50 C 780 50, 800 100, 840 112" class="edge"/>
-  <path d="M 730 120 L 830 120" class="edge"/>
-  <path d="M 730 190 C 780 190, 800 140, 840 128" class="edge"/>
+  <path d="M 730 30 C 780 30, 800 70, 840 78" class="edge"/>
+  <path d="M 730 85 L 830 85" class="edge"/>
+  <path d="M 730 140 C 780 140, 800 100, 840 92" class="edge"/>
 
   <!-- Nodes -->
   <!-- Pipeline Execution -->
-  <g transform="translate(40, 90)">
+  <g transform="translate(40, 55)">
     <rect width="100" height="60" class="node-base"/>
     <text x="50" y="24" class="text-title">Pipeline</text>
     <text x="50" y="40" class="text-title">Execution</text>
   </g>
 
   <!-- Audit -->
-  <g transform="translate(220, 90)">
+  <g transform="translate(220, 55)">
     <rect width="100" height="60" class="node-base"/>
     <text x="50" y="30" class="text-title">Audit</text>
   </g>
 
   <!-- Drift Gate (Diamond) -->
-  <g transform="translate(420, 80)">
+  <g transform="translate(420, 45)">
     <polygon points="50,0 100,40 50,80 0,40" class="node-gate"/>
     <text x="50" y="32" class="text-title">Drift</text>
     <text x="50" y="47" class="text-title">Gate</text>
   </g>
 
   <!-- Release -->
-  <g transform="translate(630, 20)">
-    <rect width="100" height="60" class="node-base"/>
-    <text x="50" y="30" class="text-title">Release</text>
+  <g transform="translate(630, 10)">
+    <rect width="100" height="40" class="node-base"/>
+    <text x="50" y="20" class="text-title">Release</text>
   </g>
 
   <!-- Hold -->
-  <g transform="translate(630, 90)">
-    <rect width="100" height="60" class="node-gate"/>
-    <text x="50" y="30" class="text-title">Hold</text>
+  <g transform="translate(630, 65)">
+    <rect width="100" height="40" class="node-gate"/>
+    <text x="50" y="20" class="text-title">Hold</text>
   </g>
 
   <!-- Block -->
-  <g transform="translate(630, 160)">
-    <rect width="100" height="60" class="node-alert"/>
-    <text x="50" y="30" class="text-title" fill="#7f1d1d">Block</text>
+  <g transform="translate(630, 120)">
+    <rect width="100" height="40" class="node-alert"/>
+    <text x="50" y="20" class="text-title" fill="#7f1d1d">Block</text>
   </g>
 
   <!-- Cleanup -->
-  <g transform="translate(840, 90)">
+  <g transform="translate(840, 55)">
     <rect width="90" height="60" class="node-base"/>
     <text x="45" y="30" class="text-title">Cleanup</text>
   </g>
