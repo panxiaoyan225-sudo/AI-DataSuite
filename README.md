@@ -48,24 +48,8 @@ It blocks unsupported calculations, records limitations, and explains why.<br>
 
 **Instead of rewriting, the agent follows an execute–audit–monitor–evaluate–release workflow, with human review when needed:**
 
-```mermaid
-flowchart LR
-    EXE["Pipeline Execution"] --> AUD["Audit"] --> GATE{"Drift Gate"}
-    GATE -->|"A - Normal"| REL["Release"]
-    GATE -->|"B - Material"| HLD["Hold"]
-    GATE -->|"C - Critical"| BLK["Block"]
-    REL --> CLN["Cleanup"]
-    HLD --> CLN
-    BLK --> CLN
+<img src="Data-to-Intelligence/Operation_Flow.svg" alt="Execute–Audit–Drift Gate Workflow" style="max-width:100%;height:auto;">
 
-    classDef base fill:#f8fafc,stroke:#64748b,stroke-width:1px,color:#0f172a
-    classDef gate fill:#f1f5f9,stroke:#334155,stroke-width:1.5px,color:#0f172a
-    classDef alert fill:#ffffff,stroke:#991b1b,stroke-width:1.5px,color:#7f1d1d
-
-    class EXE,AUD,REL,CLN base
-    class GATE,HLD gate
-    class BLK alert
-```
 
 People review only what the gate holds, and every release is logged, either approved or “no change since last approval.”
 
