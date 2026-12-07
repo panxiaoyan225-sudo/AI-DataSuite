@@ -27,24 +27,6 @@ It blocks unsupported calculations, records limitations, and explains why.<br>
 ### Instead of rewriting its own logic on every run, the agent operates a monitored workflow instead:
 
 
-
-<script type="module">
-  import mermaid from
-    'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-
-  mermaid.initialize({ startOnLoad: false });
-
-  document.querySelectorAll('pre code.language-mermaid')
-    .forEach((code) => {
-      const diagram = document.createElement('div');
-      diagram.className = 'mermaid';
-      diagram.textContent = code.textContent;
-      code.parentElement.replaceWith(diagram);
-    });
-
-  await mermaid.run();
-</script>
-
 ```mermaid
 
 flowchart LR
