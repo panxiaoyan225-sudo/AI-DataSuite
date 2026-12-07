@@ -6,35 +6,40 @@ I wanted to test a different question:
 
 > Can agents carry an entire workflow without human handoffs between tools?
 
-So I built an agent-driven workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce decision-ready intelligence.
+So I built an agent-driven workflow that connects data ingestion, engineering, validation, analytical computation and local LLM-generated narratives to produce decision-ready intelligence. Then I put it into operation: scheduled, audited, drift-monitored, and release-gated.
 
 <img src="Data-to-Intelligence/Data-to-Intelligence.png" alt="Agentic Data-to-Intelligence Architecture" style="max-width:100%;height:auto;">
 <p align="center"><sub><b>Initial run:</b> a person reviews and approves<br><b>2+ runs:</b> No drift → log “no change” → auto-release &nbsp;|&nbsp; Drift detected → flag → human review</sub></p>
 
 [**Run log:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Output.html) Every step of the run, from data cleaning and reconciliation to validation, including what the pipeline refused to calculate and why.    
-[**Audit findings:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/audit_findings.md) What was checked, what was fixed, what was blocked, and why.  
-[**Report:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/Report.html) Agent-generated report. Exploratory, not a final financial report.
+[**Audit findings:**](https://panxiaoyan225-sudo.github.io/AI-DataSuite/Data-to-Intelligence/audit_findings.md) What was checked, what was fixed, what was blocked, and why.
 
 **When the pipeline says no**<br>
 It does not force calculations when the underlying data cannot support them. It withholds unsupported analysis, records the limitations, and explains why.<br>
 **Knowing when not to calculate is part of reliable intelligence.**
 
-## Why the agent does not rewrite the pipeline every run 
+## Why the agent does not rewrite the pipeline every run
 
-Asking an agent to run the pipeline and adjust its own code every time is not workable in production:
+| **Cost** | **Consistency** | **Risk** | **Control** |
+|---|---|---|---|
+| Tokens and time on every run. A scheduled job is nearly free. | Never the same output twice, so a self-changing pipeline drifts. | One invented column or deleted filter corrupts every report downstream. | Silent bugs or dropped validation, with no person to catch them. |
 
-- **Cost.** Every agent run costs tokens and time. A scheduled job is deterministic and nearly free.
-- **Consistency.** Agents don't produce the same output twice. A pipeline that changes its own code would drift without anyone noticing.
-- **Risk.** One invented column name or one deleted filter corrupts every report downstream.
-- **Control.** An agent that rewrites its own ingestion or transformation scripts can introduce bugs, drop validation or silently change business logic, with no person there to catch it.
+Instead of rewriting its own logic on every run, the agent operates a fixed workflow instead:
 
-So the agent drives the first run and flags drift afterwards. The scheduled code does the routine runs, and people review what the agent flags.
+1. **Computation pipeline**<br>
+   Data ingestion, normalization, reconciliation, validation and staging report generation.
+2. **Independent audit**<br>
+   A separate audit process examines the analytical outputs and records findings.
+3. **Drift monitoring and release gate**<br>
+   Compares the current source against an approved cryptographic baseline, classifies changes and determines whether outputs can be released.
+4. **Temporary-file cleanup**<br>
+   Maintains execution hygiene after the workflow.
 
-**What the drift check gives**
+| **Class A**<br>Auto-release | **Class B**<br>Hold | **Class C**<br>Block |
+|---|---|---|
+| Expected refresh; validations pass. | Material drift; human review. | Critical failure; preserve diagnostics. |
 
-- **No approval fatigue.** People don't rubber-stamp identical reports.
-- **Focused attention.** Review happens only when the agent flags a real change.
-- **An audit trail.** Every released report has either an explicit approval or a “no change since last approval” log entry.
+People review only what the gate holds, and every release is logged, either approved or “no change since last approval.”
 
 ## Building this changed how I see the future of work
 
