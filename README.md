@@ -47,7 +47,7 @@ It blocks unsupported calculations, records limitations, and explains why.<br>
   </tr>
 </table>
 
-**Instead of rewriting, the agent follows an execute–audit–monitor–evaluate–release workflow, with human review when needed:**
+Instead of rewriting, the agent follows an **execute–audit–monitor–evaluate–release** workflow, with human review when needed:
 
 <img src="Data-to-Intelligence/Operation_Flow.svg" alt="Execute–Audit–Drift Gate Workflow" style="max-width:100%;height:auto;">
 
