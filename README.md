@@ -22,22 +22,35 @@ It does not force calculations when the underlying data cannot support them. It 
 
 | **Cost** | **Consistency** | **Risk** | **Control** |
 |---|---|---|---|
-| Tokens and time on every run. A scheduled job is nearly free. | Never the same output twice, so a self-changing pipeline drifts. | One invented column or deleted filter corrupts every report downstream. | Silent bugs or dropped validation, with no person to catch them. |
+|Repeated token and execution costs. |Changing code. Inconsistent results. |Broken logic. Corrupted outputs. |Silent changes. Weakened validation.|
 
 Instead of rewriting its own logic on every run, the agent operates a fixed workflow instead:
 
-1. **Computation pipeline**<br>
-   Data ingestion, normalization, reconciliation, validation and staging report generation.
-2. **Independent audit**<br>
-   A separate audit process examines the analytical outputs and records findings.
-3. **Drift monitoring and release gate**<br>
-   Compares the current source against an approved cryptographic baseline, classifies changes and determines whether outputs can be released.
-4. **Temporary-file cleanup**<br>
-   Maintains execution hygiene after the workflow.
 
-| **Class A**<br>Auto-release | **Class B**<br>Hold | **Class C**<br>Block |
-|---|---|---|
-| Expected refresh; validations pass. | Material drift; human review. | Critical failure; preserve diagnostics. |
+```mermaid
+
+flowchart LR
+    C["1 · Compute"] --> A["2 · Audit"] --> G{"3 · Drift gate"}
+    G -->|"A · Refresh"| R["Release"]
+    G -->|"B · Material"| H["Hold"]
+    G -->|"C · Critical"| B["Block"]
+    R --> K["4 · Cleanup"]
+    H --> K
+    B --> K
+
+    classDef process fill:#eaf0f8,stroke:#8298b5,color:#20344f
+    classDef gate fill:#f5f1e8,stroke:#b8a77e,color:#493e28
+    classDef release fill:#e8f2eb,stroke:#80a58a,color:#244c32
+    classDef hold fill:#f7f0e5,stroke:#c3a36d,color:#62491f
+    classDef block fill:#f5eaea,stroke:#bd8585,color:#642d2d
+
+    class C,A,K process
+    class G gate
+    class R release
+    class H hold
+    class B block
+
+```
 
 People review only what the gate holds, and every release is logged, either approved or “no change since last approval.”
 
