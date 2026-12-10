@@ -152,6 +152,6 @@ Connecting AI capabilities with information, analytical methods and practical ta
 
 </details>
 
-The objective is not autonomy without limits. It is useful autonomy within a reliable human-defined operating model.
+***The objective is not autonomy without limits. It is useful autonomy within a reliable human-defined operating model.***
 
 
