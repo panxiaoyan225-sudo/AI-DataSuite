@@ -74,6 +74,8 @@ The question behind all of this work:
 
 > How to make agents useful and reliable in real organizations?
 
+***The objective is not autonomy without limits. It is useful autonomy within a reliable human-defined operating model.***
+
 <details>
 <summary><b>Autonomous agents and orchestration</b></summary>
 
@@ -152,6 +154,6 @@ Connecting AI capabilities with information, analytical methods and practical ta
 
 </details>
 
-***The objective is not autonomy without limits. It is useful autonomy within a reliable human-defined operating model.***
+
 
 
