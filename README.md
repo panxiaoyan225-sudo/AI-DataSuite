@@ -64,7 +64,7 @@ Making agents reliable takes deliberate work—there is no shortcut around guidi
 
 ## The work behind the Engine
 
-- [Beyond RAG](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline): how agents know what the organization knows, and remember what they've learned.
+- [Beyond RAG](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline): Shifting agents from task executors into experiential partners that reason, decide, and act.
 - [Reliable Human–AI Operating System](https://xiaoyanpan.com/Reliable_Human_AI_Operating_System_Arch.html): how responsibilities, knowledge boundaries, and human authority govern AI execution.
 - [Governed Agentic System](https://xiaoyanpan.com/#governed-agentic-system): how distinct agents carry out assigned responsibilities and return work for human review.
 - [Data-Driven Foresight](https://github.com/panxiaoyan225-sudo/Data-Driven-Foresight): how longitudinal data and statistical modelling support forward-looking intelligence.
