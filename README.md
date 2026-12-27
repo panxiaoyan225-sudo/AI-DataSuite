@@ -54,7 +54,7 @@ Instead of rewriting, the agent follows an **execute–audit–monitor–evaluat
 
 Human review only what the gate holds, and every release is logged: either released with no material change, or approved by human.
 
-<h3>Hybrid Streamhouse and Batch Architecture: Two ways in, one workflow.</h3>
+## Hybrid Streamhouse and Batch Architecture: Two ways in, one workflow.
 
 - **Real-Time Streamhouse Layer - When data arrives:** a lightweight file watcher (Python `watchdog`) runs the computation and the drift check right away, and sends a Telegram alert when something looks wrong.
 - **Scheduled Batch Audit Layer -  On a schedule:** the scheduled job re-runs the full integrity checks, reconciles historical records, and compiles the rolling summaries. It is the safety net.
