@@ -54,9 +54,9 @@ Instead of rewriting, the agent follows an **execute–audit–monitor–evaluat
 
 Human review only what the gate holds, and every release is logged: either released with no material change, or approved by human.
 
-**Two ways in, one workflow.**
-- **When data arrives:** a lightweight file watcher (Python `watchdog`) runs the computation and the drift check right away, and sends a Telegram alert when something looks wrong.
-- **On a schedule:** the scheduled job re-runs the full integrity checks, reconciles historical records, and compiles the rolling summaries. It is the safety net.
+**Hybrid Streamhouse and Batch architecture: Two ways in, one workflow.**
+- **Real-Time Streamhouse Layer - When data arrives:** a lightweight file watcher (Python `watchdog`) runs the computation and the drift check right away, and sends a Telegram alert when something looks wrong.
+- **Scheduled Batch Audit Layer -  On a schedule:** the scheduled job re-runs the full integrity checks, reconciles historical records, and compiles the rolling summaries. It is the safety net.
 
 Both paths run the same scripts, so a result doesn't depend on how the run started.
 
@@ -160,9 +160,15 @@ Connecting AI capabilities with information, analytical methods and practical ta
 
 </details>
 
-## Architecture & Pipeline
-### Hybrid Streamhouse & Batch Architecture (Recent Upgrade)
+
+
+
+<details>
+<summary><b> Hybrid Streamhouse & Batch Architecture (Recent Upgrade)</b></summary>
+
 - **Medallion Data Layers:** Continuous refinement moving through Bronze (raw ingestion), Silver (cleansed processing), and Gold (aggregations & drift checks).
 - **Real-Time Streamhouse Layer (File Watcher):** A lightweight Python daemon using the `watchdog` library (`scripts/streamhouse_file_watcher.py`) continuously monitors inbound data directories (`expense_reports/`) for instant event triggers.
 - **Scheduled Batch Audit Layer (Cron Reconciliation):** Managed by the OpenClaw scheduler (`computation_dynamic_mon_wed`), running Mondays and Wednesdays at 10:00 AM as a reliable periodic audit safety net.
 - **Execution Workflow:** Inbound Data Drop -> Watchdog / Cron -> `Computation_dynamic.py` -> `drift_monitor.py --stage all` -> Telegram Notification.
+
+</details>
