@@ -89,7 +89,6 @@ The question behind all of this work:
 - **Medallion Data Layers:** Continuous refinement moving through Bronze (raw ingestion), Silver (cleansed processing), and Gold (aggregations & drift checks).
 - **Real-Time Streamhouse Layer (File Watcher):** A lightweight Python daemon using the `watchdog` library (`scripts/streamhouse_file_watcher.py`) continuously monitors inbound data directories  for instant event triggers.
 - **Scheduled Batch Audit Layer (Cron Reconciliation):** Managed by the scheduler, running Mondays and Wednesdays at 10:00 AM as a reliable periodic audit safety net.
-- **Execution Workflow:** Inbound Data Drop -> Watchdog / Cron -> `Computation_dynamic.py` -> `drift_monitor.py --stage all` -> Telegram Notification.
 
 </details>
 
@@ -131,7 +130,7 @@ See [Reliable Human–AI Operating System](https://xiaoyanpan.com/Reliable_Human
 </details>
 
 <details>
-<summary><b>Agentic RAG · Knowledge Retrieval and Evidence Evaluation</b></summary>
+<summary><b>Beyond RAG · Knowledge Retrieval and Evidence Evaluation</b></summary>
 
 An agent is only as useful as the knowledge it can access and the evidence it uses: how an agent can move beyond simple similarity search to retrieve information purposefully, prioritize relevant sources, and evaluate supporting evidence before generating a response.
 
@@ -143,7 +142,7 @@ The implementation brings together:
 - **Evidence evaluation**: checking retrieved content before using it to formulate an answer.
 - **Local execution**: keeping the retrieval and generation workflow within a local AI environment.
 
-See [Agentic RAG](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline)
+See [Beyond RAG](https://github.com/panxiaoyan225-sudo/Agentic_RAG_Pipeline)
 
 </details>
 
