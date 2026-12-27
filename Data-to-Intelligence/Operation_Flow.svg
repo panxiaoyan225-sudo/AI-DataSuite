@@ -79,4 +79,10 @@
     <text x="45" y="30" class="text-title">Cleanup</text>
   </g>
 
+  <!-- New file & Schedule feeding Pipeline Execution -->
+  <path d="M 60 126 L 60 116" class="edge"/>
+  <path d="M 110 126 L 110 116" class="edge"/>
+  <text x="60" y="139" class="text-edge">New file</text>
+  <text x="110" y="139" class="text-edge">Schedule</text>
+
 </svg>
