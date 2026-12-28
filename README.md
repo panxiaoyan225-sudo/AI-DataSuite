@@ -56,7 +56,7 @@ Human review only what the gate holds, and every release is logged: either relea
 
 ## Hybrid Streamhouse and Batch Architecture: Two ways in, one workflow.
 
-- **Real-Time Streamhouse Layer - When data arrives:** a lightweight file watcher (Python `watchdog`) runs the computation and the drift check right away, and sends a Telegram alert when something looks wrong.
+- **Real-Time Event-Triggered - When data arrives:** a lightweight file watcher (Python `watchdog`) runs the computation and the drift check right away, and sends a Telegram alert when something looks wrong.
 - **Scheduled Batch Audit Layer -  On a schedule:** the scheduled job re-runs the full integrity checks, reconciles historical records, and compiles the rolling summaries. It is the safety net.
 
 **The best of both worlds: instant reaction when data arrives, backed by scheduled audits for reliable data consistency.**
